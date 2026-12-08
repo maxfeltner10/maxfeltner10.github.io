@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>College Golf Shot Dispersion Model | Max Feltner</title>
+  <meta name="description" content="Independent golf research combining reconstructed Korn Ferry Tour shot data, statistical dispersion models, and Monte Carlo simulation to study driver aiming strategies.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header container">
+    <a class="wordmark" href="../index.html">Max Feltner</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#resume">Resume</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main" class="container">
+    <header class="detail-header">
+      <a class="back-link" href="../index.html#projects">All projects</a>
+      <p class="eyebrow">Statistical Modeling / Golf Analytics · Ongoing</p>
+      <h1>College Golf Shot Dispersion Model</h1>
+      <p class="detail-summary">Independent research combining reconstructed Korn Ferry Tour shot data, statistical dispersion models, and Monte Carlo simulation to study driver aiming strategies for college golfers.</p>
+    </header>
+    <div class="detail-layout">
+      <section class="detail-section">
+        <h2>Project Overview</h2>
+        <p>I developed a model of lateral and longitudinal tee-shot dispersion and integrated it with a spatial prototype that evaluates potential landing outcomes and aiming directions. The work spans data reconstruction, statistical estimation, player calibration, course geometry, and simulation.</p>
+        <div class="metrics">
+          <div class="metric"><strong>35,359</strong><span>Usable tee-shot coordinates in the original dataset</span></div>
+          <div class="metric"><strong>25,493</strong><span>Shots meeting the V1 likely-driver filter</span></div>
+          <div class="metric"><strong>14 holes</strong><span>Evaluated at Warren Golf Course</span></div>
+        </div>
+        <p>The original V1 specification is frozen. Ongoing V2 research uses a separate, expanded dataset to investigate shorter-distance tee-shot strategies.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Problem / Motivation</h2>
+        <p>A useful tee-shot model must represent both distance variation and sideways misses, including outcomes in the tails of the distribution. I investigated how dispersion changes with driving distance and how those estimates can inform aiming decisions when course geometry and hazards are taken into account.</p>
+        <p>The prototype evaluates aim direction at a fixed driver distance. Its main output is a near-optimal aiming region rather than a single exact target.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>My Contributions</h2>
+        <p>I independently reconstructed and validated shot coordinates, engineered the analysis datasets, compared statistical estimators, and developed the standard and profile-calibrated dispersion models. I also implemented the Python and JavaScript models and checked their numerical agreement.</p>
+        <p>For the spatial prototype, I traced golf-hole geometry, built shot simulation and landing-outcome classification, implemented expected-strokes calculations and aim optimization, and evaluated modeled hole difficulty against historical college tournament scoring.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Data &amp; Coordinate Reconstruction</h2>
+        <p>The original dataset covers six tournaments, 24 tournament rounds, and 256 golfers from the 2026 Korn Ferry Tour season. I extracted 35,360 first strokes on par-4 and par-5 holes; 35,359 had independently verified usable coordinates. Par-3 tee shots were excluded.</p>
+        <p>TourCast does not identify the club used. I therefore used a minimum total resting distance of 280 yards as an explicit likely-driver proxy. This produced 25,493 qualifying shots, with 195 golfers meeting the minimum 30-shot requirement for player-level dispersion estimation.</p>
+        <p>I extracted TourCast X, Y, and Z coordinates, converted feet to yards, and established a longitudinal axis from the tee toward the recorded fairway center. Endpoint projection onto that axis gives downrange distance; signed perpendicular distance gives lateral displacement, with positive values representing misses to the golfer’s right.</p>
+        <p>Consecutive-stroke continuity checks supported interpreting endpoints as final resting positions rather than carry distances: 99.43% of tested consecutive strokes matched the previous endpoint to the next starting position within 0.5 yards.</p>
+        <ul>
+          <li>Checked shot identifiers across tournament, round, player, hole, and stroke number; no duplicate keys were found.</li>
+          <li>Cross-checked reconstructed distances against displayed distances and lateral signs against left/right finishing classifications.</li>
+          <li>Excluded unusable coordinates without inventing or interpolating replacement positions.</li>
+          <li>Adjusted lateral observations for hole-level positioning effects before estimating within-player variability.</li>
+        </ul>
+        <p>The 280-yard filter truncates the shorter-distance tail. Longitudinal estimation explicitly accounts for this rather than treating the filtered sample’s raw standard deviation as unbiased.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Statistical Methods</h2>
+        <p>I compared ordinary least squares, Huber, Theil–Sen, and shot-count-weighted linear regression at minimum player sample sizes of 30, 50, and 75 shots. All 12 combinations produced positive distance–dispersion relationships.</p>
+        <p>The selected weighted V1 model estimates lateral standard deviation in yards as <strong>σ<sub>lat,KFT</sub> = −68.47 + 0.2886D</strong>, where D is estimated total driving distance in yards. The observed player-distance range is 295.5–327.5 yards. Its R² of 0.290 describes approximately 29% of the modeled between-player variation in lateral standard deviation.</p>
+        <p>Player-standardized lateral residuals had heavier tails than a Gaussian distribution, with excess kurtosis of approximately +0.60. I used an empirical distribution built from 24,306 standardized residuals, compressed into 2,048 midpoint quantiles, to preserve that tail behavior in simulation.</p>
+        <p>For longitudinal dispersion, I compared the observed truncated standard deviation, truncated-normal maximum-likelihood estimation, and upper-quantile reconstruction. V1 uses an estimated Korn Ferry Tour standard deviation of 19.50 yards and a Gaussian distribution as an explicit approximation.</p>
+        <p>Lateral and longitudinal residuals had an observed correlation of approximately −0.033, supporting an independent, axis-aligned simulation approximation.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Player Calibration</h2>
+        <ul>
+          <li><strong>Standard model:</strong> Accepts typical driver carry distance, adds a 16.5-yard roll approximation, and generates population-based dispersion estimates.</li>
+          <li><strong>Profile-calibrated model:</strong> Accepts golfer-specific lateral and longitudinal standard deviations and directional bias. Supplied values replace the corresponding population estimates.</li>
+          <li><strong>Planned shot calibration:</strong> Uploaded launch-monitor shots would support direct golfer-specific estimation. This is a development goal.</li>
+        </ul>
+        <p>V1 widens the standard professional-tour dispersion estimates by a factor of 1.10 for college-golf use. This is a modeling assumption, not an empirically established college-versus-professional difference.</p>
+        <p>For example, a 285-yard carry yields an estimated 301.5-yard total distance, approximately 20.40 yards of lateral standard deviation, and 21.45 yards of longitudinal standard deviation.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Spatial Prototype &amp; Implementation</h2>
+        <p>I traced aerial imagery of Warren Golf Course using normalized image coordinates and hole-specific yard-per-pixel calibrations. Simulated shot endpoints are transformed into image coordinates and classified as fairway, rough, bunker, green, trees, water, or out of bounds.</p>
+        <p>The simulator combines driver carry distance, optional player dispersion overrides, a selected hole, and candidate aiming directions. Expected-strokes calculations use published Mark Broadie PGA TOUR data with explicitly labeled college-level adjustments and hazard penalties.</p>
+        <p>The optimizer evaluates 20,000 simulated shots per candidate aim. It returns contiguous directions within 0.02 expected strokes of the minimum as near-optimal aiming regions, alongside landing probabilities, hazard exposure, dispersion contours, and expected remaining approach distances.</p>
+        <p>A developer-facing simulation interface is implemented. The application’s Hole Details interface currently displays precomputed Standard-golfer recommendations for Warren holes 3 and 15; research reports cover all 14 par-4/par-5 holes. V1 optimizes direction at a fixed driver distance rather than club selection or arbitrary shot distances.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Validation &amp; Results</h2>
+        <ul>
+          <li><strong>Regression robustness:</strong> The selected V1 slope had a bootstrap 95% confidence interval of approximately [0.220, 0.350]. An event-fixed-effects analysis returned a slope of 0.2592 with a 95% confidence interval of [0.2134, 0.3050], supporting the relationship after accounting for tournament variation.</li>
+          <li><strong>Sampler checks:</strong> Monte Carlo tests reproduced target standard deviations while retaining the empirical lateral distribution’s heavier tails.</li>
+          <li><strong>Implementation checks:</strong> Python and JavaScript implementations passed their respective unit tests and agreed within 10<sup>−9</sup> across tested inputs.</li>
+          <li><strong>Optimization stability:</strong> Recommendations across all 14 modeled Warren holes were stable across multiple random seeds.</li>
+        </ul>
+        <p>I compared predicted expected strokes with observed scoring from the 2024 and 2025 Fighting Irish Classic tournaments, covering 504 rounds and 9,072 recorded hole scores. The following metrics compare pooled hole-level scoring across the 14 modeled holes:</p>
+        <table>
+          <caption>Historical scoring comparison across 14 modeled holes</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mean bias, observed minus predicted</th><td>+0.033 strokes</td></tr>
+            <tr><th scope="row">Mean absolute error</th><td>0.070 strokes</td></tr>
+            <tr><th scope="row">Root mean squared error</th><td>0.094 strokes</td></tr>
+            <tr><th scope="row">Pearson correlation</th><td>0.960</td></tr>
+            <tr><th scope="row">Spearman correlation</th><td>0.873</td></tr>
+          </tbody>
+        </table>
+        <p>The comparison showed strong agreement with relative hole difficulty, particularly on par 4s, and identified underprediction on the two par 5s. These results support the plausibility of modeled hole difficulty. They do not establish the effectiveness of specific aim recommendations because historical scoring does not include intended aiming locations.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Limitations &amp; Ongoing Research</h2>
+        <ul>
+          <li>Club choice is unobserved; the 280-yard filter is a likely-driver proxy and truncates the distance distribution.</li>
+          <li>The fitted distance–dispersion relationship is supported within the observed distance range; use beyond that range requires additional evaluation.</li>
+          <li>The roll approximation, college widening factor, Gaussian longitudinal distribution, axis independence, and scoring adjustments are modeling assumptions.</li>
+          <li>Further validation requires additional courses, golfer-specific shot data, and observed intended targets to evaluate recommendations directly.</li>
+          <li>Shot-level launch-monitor calibration remains planned, and the application currently exposes precomputed recommendations for two holes.</li>
+        </ul>
+        <p>The separate V2 research dataset expands coverage to 16 tournaments, 97,922 valid tee shots, and 327 players. It supports research into shorter-distance strategies without changing the frozen V1 specification described here.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Technologies Used</h2>
+        <p>Python · JavaScript · NumPy · pandas · SciPy · scikit-learn · Matplotlib · React · Vite · Node.js</p>
+        <p>Custom spatial simulation and polygon-classification modules, Monte Carlo optimization, CSV/JSON pipelines, Python and JavaScript unit tests, reproducible simulation seeds, cross-language parity testing, and automated validation reports.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer container"><p>Max Feltner</p><a href="../index.html#projects">All projects</a></footer>
+</body>
+</html>

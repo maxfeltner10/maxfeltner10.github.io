@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CFP Forecast Lab | Max Feltner</title>
+  <meta name="description" content="College football forecasting with SP+ game predictions, Monte Carlo season simulation, neural committee rankings, and interactive playoff scenarios.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header container">
+    <a class="wordmark" href="../index.html">Max Feltner</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#resume">Resume</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main" class="container">
+    <header class="detail-header">
+      <a class="back-link" href="../index.html#projects">All projects</a>
+      <p class="eyebrow">Machine Learning / Sports Analytics / Full-Stack Development · Ongoing</p>
+      <h1>CFP Forecast Lab</h1>
+      <p class="detail-summary">I independently designed and implemented this college football forecasting application, combining game predictions, Monte Carlo season simulation, and a neural model of committee rankings to explore College Football Playoff outcomes.</p>
+      <p><a href="https://cfpforecastlab.com/">Explore CFP Forecast Lab</a></p>
+    </header>
+    <div class="detail-layout">
+      <section class="detail-section">
+        <h2>Project Overview</h2>
+        <p>CFP Forecast Lab connects a statistical forecasting pipeline with an interactive application for the 2026 college football season. It estimates playoff qualification, seeding, first-round bye, and conference-title probabilities and lets visitors explore how hypothetical game results change the playoff picture.</p>
+        <p>The application includes a forecast dashboard, schedule simulator, conference-race views, team explorer, neural-network explorer, and methodology explanations.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>My Contributions</h2>
+        <p>CFP Forecast Lab is an individual project. I designed and implemented the application end to end, including the modeling workflow, simulation engine, data pipeline, backend, frontend, testing, and deployment.</p>
+        <p>The central contribution is connecting those components into a reproducible forecasting system: prepared data feeds game simulations, simulated résumés feed committee rankings, and season-specific rules turn those rankings into playoff outcomes that users can explore through the application.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Problem / Motivation</h2>
+        <p>A playoff forecast has to answer several different questions: who is likely to win each game, how those results affect conference races, how the committee might rank the resulting résumés, and which teams qualify under the season’s rules.</p>
+        <p>The project keeps those steps separate. A team’s playing strength informs game outcomes, while its simulated résumé informs committee ranking. Conference championships and playoff qualification are then resolved from those results.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Forecasting Workflow</h2>
+        <ol>
+          <li><strong>Prepare a data snapshot.</strong> Import schedules, results, and SP+ ratings through CollegeFootballData, with audits and append-only records of the inputs.</li>
+          <li><strong>Predict games.</strong> Combine SP+ rating differences, home-field adjustment, and game-to-game uncertainty. Completed games retain their observed results.</li>
+          <li><strong>Simulate seasons.</strong> Play out the remaining schedule across 1,000 simulated seasons for a published forecast, keeping each game’s winner and loser consistent within a simulation.</li>
+          <li><strong>Resolve conference races.</strong> Apply standings, tiebreaker procedures, and championship games.</li>
+          <li><strong>Rank team résumés.</strong> Use a frozen neural network and, when valid inputs are available, a separate adjustment informed by the latest published committee ranking.</li>
+          <li><strong>Select and seed the field.</strong> Apply the season-specific qualification and seeding rules, then count playoff, seed, bye, and conference-title outcomes across simulations.</li>
+        </ol>
+      </section>
+
+      <section class="detail-section">
+        <h2>Neural Ranking Model</h2>
+        <p>The committee model scores team résumés using records, opponent records, quality wins, bad losses, home and road results, schedule strength, and conference context. The ranking model addresses how a committee may order accomplishments; the SP+ game model addresses who is likely to win.</p>
+        <p>A separate fitted history adjustment carries forward differences between the neural ranking and the committee’s most recent registered ranking, with the adjustment fading over future ranking releases. The network and adjustment are frozen for inference rather than retrained by website requests.</p>
+        <p>The neural-network explorer lets visitors follow a real team through the model and distinguishes the network’s base score from the final adjusted ranking.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Interactive Application</h2>
+        <ul>
+          <li><strong>Schedule simulator:</strong> Lock in hypothetical future results and compare the resulting playoff outlook with the published forecast.</li>
+          <li><strong>Saved scenarios:</strong> Preserve and share scenario runs with their associated data and model versions.</li>
+          <li><strong>Conference races:</strong> Explore standings, championship paths, and the tiebreakers that determine participants.</li>
+          <li><strong>Team explorer:</strong> Inspect schedules, résumés, projected rankings, and matchup estimates.</li>
+          <li><strong>Transparent methodology:</strong> Present data cutoffs, model assumptions, and forecast provenance alongside the outputs.</li>
+        </ul>
+        <figure>
+          <a href="../assets/images/cfp-forecast-lab-bracket.png"><img src="../assets/images/cfp-forecast-lab-bracket.png" alt="CFP Forecast Lab bracket interface showing twelve teams, first-round matchups, byes, ranking labels, and qualification explanations." width="1272" height="598" loading="lazy"></a>
+          <figcaption>Archived application screenshot from November 14, 2026. This view shows the bracket if the season ended at that snapshot, using current model rankings and hypothetical conference champions; it is distinct from the simulated final-season forecast.</figcaption>
+        </figure>
+      </section>
+
+      <section class="detail-section">
+        <h2>Reproducibility &amp; Engineering</h2>
+        <p>The system records immutable data snapshots and forecast editions, pins model versions, and uses deterministic random draws so identical inputs can reproduce an edition. Saved scenarios retain the inputs and model version used for their results.</p>
+        <p>Independent validation checks reconstructed simulation outcomes and field totals before an edition is published. Backend and frontend tests cover forecast behavior, rules, scenarios, and application interactions. These engineering checks establish implementation consistency; predictive accuracy requires separate chronological evaluation.</p>
+        <p>The application combines a Python API and simulation engine, a PostgreSQL persistence layer, durable scenario jobs, and a React interface.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Limitations &amp; Ongoing Work</h2>
+        <p>Forecast probabilities depend on the ratings, data snapshot, committee model, and rule assumptions used. Finite simulation samples introduce Monte Carlo uncertainty. Missing external tiebreaker inputs may require disclosed substitutes.</p>
+        <p>The committee model approximates historical ranking patterns and cannot reveal the committee’s reasoning. A plausible bracket or a successful replay is not evidence of calibrated future probabilities. Historical research, prospective evaluation, and implementation validation are separate forms of evidence.</p>
+        <p>This is an independent analytics project, unaffiliated with the College Football Playoff or the NCAA.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Technologies &amp; Project Link</h2>
+        <p>Python · PyTorch · NumPy · FastAPI · SQLAlchemy · PostgreSQL · React · TypeScript · Vite · Tailwind CSS</p>
+        <p><a href="https://cfpforecastlab.com/">CFP Forecast Lab website</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer container"><p>Max Feltner</p><a href="../index.html#projects">All projects</a></footer>
+</body>
+</html>

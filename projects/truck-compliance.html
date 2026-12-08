@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Truck Compliance Optimizer | Max Feltner</title>
+  <meta name="description" content="Infosys InStep team project: direction-aware rest-stop planning, a React and Flask compliance chatbot, and driver login and registration interfaces.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header container">
+    <a class="wordmark" href="../index.html">Max Feltner</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#resume">Resume</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main" class="container">
+    <header class="detail-header">
+      <a class="back-link" href="../index.html#projects">All projects</a>
+      <p class="eyebrow">Full-Stack Development / Geospatial Applications · Infosys InStep</p>
+      <h1>Truck Compliance Optimizer</h1>
+      <p class="detail-summary">During my Infosys InStep internship, I contributed direction-aware rest-stop planning, a compliance chatbot, and login and registration interfaces to DriveComply, a three-developer truck-driver application.</p>
+    </header>
+    <div class="detail-layout">
+      <section class="detail-section">
+        <h2>Project Overview</h2>
+        <p>DriveComply brought route planning, rest-stop suggestions, trip and duty logs, license-expiry alerts, and compliance-status reporting into a single web application for interstate truck drivers. The project also included ComplyBot, an assistant for trucking-compliance questions.</p>
+        <p>The application combined a React frontend with a Flask API and SQLAlchemy persistence. This page describes the internship implementation and distinguishes my contributions from the broader team's work.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>My Contributions</h2>
+        <ul>
+          <li><strong>Route planning:</strong> Implemented driving-time checkpoints, direction-aware rest-stop filtering, food and fuel searches, and route export to Google Maps.</li>
+          <li><strong>ComplyBot:</strong> Implemented the Flask chatbot integration and React chat widget, including loading states, automatic scrolling, and navigation shortcuts.</li>
+          <li><strong>Account interfaces:</strong> Built and refined login and account-registration screens, responsive layouts, and related navigation.</li>
+          <li><strong>Early prototypes:</strong> Contributed initial dashboard, compliance, and log-page layouts that teammates later revised or connected to backend data.</li>
+        </ul>
+        <p>Teammates implemented the backend authentication, database models and integration, deployment configuration, and the separate Streamlit analytics application. My account-related contributions were the interfaces; my principal backend contribution was the chatbot integration.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Direction-Aware Rest-Stop Planning</h2>
+        <p>The planner takes a Google Maps route and identifies checkpoints using cumulative driving time and configured intervals. It queries a backend service for nearby rest areas, filters candidates by direction of travel, removes duplicates, and reverse-geocodes selected stops to city and state labels.</p>
+        <p>A central implementation problem was avoiding suggestions on the opposite side of a divided highway. I used compass-bearing calculations and direction filtering to prefer candidates aligned with the route. This is a selection heuristic rather than a guarantee that a stop is accessible.</p>
+        <p>I also added food and fuel searches through Google Places and route export that includes selected rest stops as Google Maps waypoints, with copy-link and open-map controls.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>ComplyBot Integration</h2>
+        <p>I implemented a Flask endpoint that creates an OpenAI Assistants API thread, sends a user message, starts a run, polls for completion, and returns the response to the frontend.</p>
+        <p>The React widget includes a greeting, loading feedback, automatic scrolling, and pattern-based recognition of navigation requests. Recognized requests can display a link to the dashboard, maps, compliance, or log page.</p>
+        <p>The reviewed implementation starts a new assistant thread for each message, so it does not preserve conversation context across messages. The exact model used by the hosted assistant was not established by the repository review.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Interfaces &amp; Integration</h2>
+        <p>I developed the registration interface and redesigned the login page, including account-creation and password-reset navigation and responsive sizing. Backend registration, password hashing, token handling, and authorization were implemented by a teammate.</p>
+        <p>I also prototyped dashboard and compliance views with sample data. Those prototypes were subsequently reworked or integrated with live backend data by teammates. Password reset remained an interface-only feature in the reviewed application.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Technical Stack</h2>
+        <table>
+          <caption>Application stack and scope</caption>
+          <thead><tr><th scope="col">Area</th><th scope="col">Technology</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Frontend</th><td>React, Vite, React Router</td></tr>
+            <tr><th scope="row">Maps and places</th><td>Google Maps integration, Places, directions, and geocoding</td></tr>
+            <tr><th scope="row">Backend</th><td>Python Flask and REST endpoints</td></tr>
+            <tr><th scope="row">Chatbot integration</th><td>OpenAI Assistants API</td></tr>
+            <tr><th scope="row">Team-owned persistence</th><td>SQLAlchemy, SQLite for local use, and MySQL configuration through PyMySQL</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="detail-section">
+        <h2>Deliverables &amp; Limitations</h2>
+        <p>The rest-stop planner, map export, food and fuel searches, chatbot, and account interfaces were incorporated into the final merged codebase. The early dashboard, compliance, and log layouts evolved through subsequent team changes.</p>
+        <p>The reviewed repository contains no automated test suite. The chatbot polling loop has no timeout, and the map logic uses heuristic stop selection. No quantified operational improvement, production adoption, or current public deployment is claimed.</p>
+        <p>The description summarizes implementation work from a team internship project. Source code, private repository links, internal data, and application screenshots are not included here.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Technologies Used in My Work</h2>
+        <p>React · JavaScript · Python · Flask · Google Maps and Places · OpenAI Assistants API · REST integration</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer container"><p>Max Feltner</p><a href="../index.html#projects">All projects</a></footer>
+</body>
+</html>

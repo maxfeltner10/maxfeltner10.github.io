@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NCAA Tournament Selection &amp; Seeding Model | Max Feltner</title>
+  <meta name="description" content="Primary model creator for a four-person Butler team: a season-weighted GAM ensemble predicted 67 of 68 selections in the 2026 NCAA tournament and helped the team finish fourth in the Men's Final Four Analytics Challenge.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header container">
+    <a class="wordmark" href="../index.html">Max Feltner</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#resume">Resume</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main" class="container">
+    <header class="detail-header">
+      <a class="back-link" href="../index.html#projects">All projects</a>
+      <p class="eyebrow">Predictive Modeling / Sports Analytics · 2026</p>
+      <h1>NCAA Tournament Selection &amp; Seeding Model</h1>
+      <p class="detail-summary">I was the primary creator of a season-weighted GAM ensemble for tournament selection and seeding, developed within a four-person Butler University team for the 2026 Men’s Final Four Analytics Challenge.</p>
+    </header>
+    <div class="detail-layout">
+      <section class="detail-section">
+        <h2>Project Overview</h2>
+        <p>The project predicted which 68 teams would make the 2026 NCAA men’s basketball tournament and their overall seed ordering. I originated the modeling approach, designed the architecture and ensemble, selected the final predictors, and built a repeatable data pipeline for updated projections.</p>
+        <p>Our four-person Butler team finished <strong>fourth</strong> in the 2026 Men’s Final Four Analytics Challenge. The competition drew more than 200 teams from over 20 universities. Competition placement and prediction results reflect the team’s combined work.</p>
+        <p><a href="https://thebutlercollegian.com/2026/04/bulldogs-compete-in-the-mens-final-four-analytics-challenge/">The Butler Collegian’s coverage</a> describes our undergraduate final-four appearance and 67 correct selections. The <a href="https://www.ncaa.org/news/2026/2/2/march-madness-ncaa-partners-with-colleges-in-indiana-for-mens-final-four-data-analytics-challenge.aspx">NCAA’s competition announcement</a> outlines the event and participation from 23 Indiana schools.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>My Contributions</h2>
+        <ul>
+          <li><strong>Model design:</strong> Originated the modeling ideas and designed the lock/bubble selection architecture and season-weighted ensemble approach.</li>
+          <li><strong>Predictors and feature engineering:</strong> Selected all variables used in the final model and created a custom quadrant-based résumé score.</li>
+          <li><strong>Data engineering:</strong> Combined multiple sources into a repeatable 2026 data pipeline that supported refreshed projections, and cleaned the historical training data.</li>
+          <li><strong>Presentation:</strong> Played an integral role in presentation design and content and built a Tableau dashboard exploring UConn’s roster.</li>
+        </ul>
+        <p>I developed the modeling approach within a collaborative team project. The results below describe our submitted team predictions.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Why Separate Locks from the Bubble?</h2>
+        <p>An at-large-only target can miss strong teams that frequently qualify automatically by winning their conference tournaments. Those teams historically receive an automatic bid even though their résumés would also make them clear tournament selections.</p>
+        <p>I designed a separate lock component to capture these strong teams with a different predictor set, while a bubble component modeled at-large selection using résumé and schedule measures. Both components are evaluated for each team and their scores are combined.</p>
+        <p>The lock label uses the 24 best KenPom-ranked tournament participants in each training season. The choice of 24 was a domain-informed heuristic: roughly two-thirds of a 37-team at-large field were expected to be clear selections. It defines the historical training label rather than reserving exactly 24 places in the projected field.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Data &amp; Custom Résumé Score</h2>
+        <p>Season-specific selection models use historical data from 2022–2025. The broader pipeline combines team records, quadrant results, NET, strength of schedule, strength of record, KenPom, AP poll points, WAB, and other performance indicators. Only the selected predictors enter each fitted model.</p>
+        <p>My custom quadrant score rewards wins against stronger opponents and penalizes losses against weaker opponents:</p>
+        <p><strong>Quad score = 4Q1W + 3Q2W + 2Q3W + Q4W − Q1L − 2Q2L − 3Q3L − 4Q4L.</strong></p>
+        <p>Q1–Q4 denote opponent quadrants; W and L denote wins and losses. The score enters the bubble models as a smooth term, allowing a nonlinear relationship with selection.</p>
+        <figure>
+          <a href="../assets/images/ncaa-quad-scoring.png"><img src="../assets/images/ncaa-quad-scoring.png" alt="Quadrant score weights: wins earn four, three, two, and one points for Q1 through Q4; losses subtract one, two, three, and four points." width="1815" height="812" loading="lazy"></a>
+          <figcaption>Team presentation visual of the custom résumé score. The formula is also provided in text above. Open the image for a larger view.</figcaption>
+        </figure>
+        <p>The pipeline normalizes quadrant columns and handles missing values before prediction. The final model report documents source-data checks covering unique teams and conferences, ranking coverage, record totals, missingness, calculated percentages, and automatic qualifiers.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Selection Models &amp; Ensemble</h2>
+        <p>The selection components use binomial Generalized Additive Models fitted with R’s mgcv package and REML smoothing estimation. The final submitted specification uses:</p>
+        <ul>
+          <li><strong>2022–2024 lock models:</strong> A transformed strength-of-record rank and a smooth AP-points term.</li>
+          <li><strong>2025 lock model:</strong> Scaled AP points and a transformed WAB term.</li>
+          <li><strong>2022–2024 bubble models:</strong> A smooth quadrant-score term, NET, and NET strength of schedule.</li>
+          <li><strong>2025 bubble model:</strong> The same bubble predictors with WAB added.</li>
+        </ul>
+        <p>Within each season, the combination is <strong>p = p<sub>lock</sub> + (1 − p<sub>lock</sub>) × p<sub>bubble</sub></strong>. The four seasonal scores are then averaged with greater weight on recent seasons.</p>
+        <p>I chose recency weighting to reflect the hypothesis that recent committee decisions are more relevant to the current selection process, while retaining information from earlier seasons. The weights were design choices informed by basketball knowledge and historical fit.</p>
+        <table>
+          <caption>Final ensemble weights</caption>
+          <thead><tr><th scope="col">Training component</th><th scope="col">Selection</th><th scope="col">Seeding</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2022</th><td>10%</td><td>10%</td></tr>
+            <tr><th scope="row">2023</th><td>15%</td><td>10%</td></tr>
+            <tr><th scope="row">2024</th><td>25%</td><td>10%</td></tr>
+            <tr><th scope="row">2025</th><td>50%</td><td>40%</td></tr>
+            <tr><th scope="row">Pooled history</th><td>Not used</td><td>30%</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="detail-section">
+        <h2>Field Construction &amp; Seeding</h2>
+        <p>The projection selects one automatic qualifier per conference from the input flags, then fills the remaining places in the 68-team field with the highest-scoring non-automatic qualifiers. In the 2026 configuration, 31 automatic qualifiers leave 37 at-large places. Before the remaining conference finals were completed, the pipeline used explicit winner assumptions.</p>
+        <p>Separate GAMs predict overall seed position using tournament participants from each historical season and a pooled-history training set. The pooled model excludes the nonstandard 2021 season. Predictors include smooth terms for KenPom, AP points, and strength of record, together with Q1 wins, total losses, and NET.</p>
+        <p>The seeding ensemble combines the four seasonal models and the pooled model using the weights above. Teams are sorted by the resulting continuous score and assigned unique overall positions from 1 to 68. An overall seed position is distinct from a bracket seed line.</p>
+        <p>The R Markdown pipeline exports the projected field, overall ordering, bubble-team breakdowns, and submission CSVs.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>2026 Results</h2>
+        <p>The final predictions were locked before the 2026 Selection Sunday bracket announcement. Comparing that submission with the announced field produced:</p>
+        <div class="metrics">
+          <div class="metric"><strong>67 / 68</strong><span>Selections correct · 98.53%</span></div>
+          <div class="metric"><strong>46 / 68</strong><span>Exact seed lines correct · 67.65%</span></div>
+          <div class="metric"><strong>64 / 68</strong><span>Within one seed line · 94.12%</span></div>
+        </div>
+        <p>These are team results from the 2026 submission. They measure field membership, exact seed-line assignment, and near-seed accuracy.</p>
+        <figure>
+          <a href="../assets/images/ncaa-overall-seeding-accuracy.png"><img src="../assets/images/ncaa-overall-seeding-accuracy.png" alt="Scatter plot comparing actual overall seed positions on the horizontal axis with predicted positions on the vertical axis. Most team logos lie near the diagonal, with several larger deviations." width="1053" height="825" loading="lazy"></a>
+          <figcaption>The team’s overall-seeding comparison. The diagonal represents exact agreement in overall position; the summary metrics above report seed-line accuracy. Open the image for a larger view.</figcaption>
+        </figure>
+        <p>Separately, a calculated comparison of our submission’s score against the <a href="https://bracketmatrix.com/matrix_2026.html">2026 Bracket Matrix results</a> placed it 151st in that comparison. This is a score-based comparison, rather than an official listed Bracket Matrix entry.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Evaluation &amp; Limitations</h2>
+        <p>During development, each season’s model was evaluated against the same season used for fitting. We emphasized close historical fit, checked whether predictor effects were plausible in basketball terms, and reviewed projections for implausible tournament selections or seed assignments.</p>
+        <p>These were in-sample development checks and domain-informed reviews. They do not provide an independent estimate of performance on unseen seasons. Combining seasonal models was intended to balance their different patterns; ensembling does not by itself eliminate overfitting.</p>
+        <p>The locked 2026 submission provides a subsequent-season evaluation of the final pipeline. Its results describe one tournament. Further evaluation should use additional seasons with model choices fixed before each prediction, alongside baseline comparisons and detailed error analysis.</p>
+        <p>A website for live current-season rankings is planned.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Technologies &amp; Supporting Links</h2>
+        <p>R · mgcv · dplyr · R Markdown · Tableau · CSV data pipelines · Generalized Additive Models · Ensemble modeling</p>
+        <ul>
+          <li><a href="https://thebutlercollegian.com/2026/04/bulldogs-compete-in-the-mens-final-four-analytics-challenge/">The Butler Collegian: Bulldogs compete in the Men’s Final Four Analytics Challenge</a></li>
+          <li><a href="https://public.tableau.com/app/profile/maxwell.feltner/viz/UConnRosterBreakdown/UConnRosterDashboard">My Tableau Public dashboard: UConn Roster Breakdown</a></li>
+          <li><a href="https://www.ncaa.org/news/2026/2/2/march-madness-ncaa-partners-with-colleges-in-indiana-for-mens-final-four-data-analytics-challenge.aspx">NCAA: 2026 competition overview</a></li>
+          <li><a href="https://www.bracketmatrix.com/rankings.html">The Bracket Project: ranking methodology and historical rankings</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer container"><p>Max Feltner</p><a href="../index.html#projects">All projects</a></footer>
+</body>
+</html>
