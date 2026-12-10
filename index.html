@@ -6,8 +6,6 @@
   <title>Max Feltner | Data Science &amp; Analytics</title>
   <meta name="description" content="Max Feltner’s portfolio of statistical modeling, analytics, and software projects, with selected coursework from Butler University.">
   <link rel="stylesheet" href="styles.css">
-  <script src="projects.js" defer></script>
-  <script src="script.js" defer></script>
 </head>
 <body class="homepage">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,30 +27,95 @@
     </section>
 
     <section id="projects" class="projects-section" aria-labelledby="featured-title">
-      <div class="section-heading"><h2 id="featured-title">Selected Work</h2></div>
-      <div id="featured-projects"></div>
-      <noscript>
-        <ul class="project-links">
-          <li><a href="projects/ncaa-model.html">NCAA Tournament Selection &amp; Seeding Model</a></li>
-          <li><a href="projects/golf-dispersion.html">College Golf Intelligence</a></li>
-          <li><a href="projects/cfp-forecast-lab.html">CFP Forecast Lab</a></li>
-          <li><a href="projects/pga-tour-putting.html">PGA Tour Putting Research</a></li>
-        </ul>
-      </noscript>
+      <div class="section-heading">
+        <h2 id="featured-title">Selected Work</h2>
+        <a class="text-link" href="#additional-projects-section">Additional projects &darr;</a>
+      </div>
+      <article class="project-row">
+        <p class="project-category">Predictive Modeling</p>
+        <h3>NCAA Tournament Selection &amp; Seeding Model</h3>
+        <p class="description">Which teams will make the 68-team field? I designed the model and data pipeline for our four-person Butler team. We predicted 67 of 68 selections and finished fourth in the 2026 Men’s Final Four Analytics Challenge.</p>
+        <div class="project-bottom">
+          <p class="technologies">R &middot; Generalized additive models &middot; Ensembles</p>
+          <a href="projects/ncaa-model.html" aria-label="View project: NCAA Tournament Selection &amp; Seeding Model">View project &rarr;</a>
+        </div>
+      </article>
+      <article class="project-row">
+        <p class="project-category">Decision Support</p>
+        <h3>College Golf Intelligence</h3>
+        <p class="description">Where should a coach spend limited practice time? I built a Warren Golf Course scouting dashboard using 504 player-rounds and 9,072 hole scores to help coaches decide which holes to practice and what to rehearse.</p>
+        <div class="project-bottom">
+          <p class="technologies">JavaScript &middot; Scoring distributions &middot; Simulation</p>
+          <a href="projects/golf-dispersion.html" aria-label="View project: College Golf Intelligence">View project &rarr;</a>
+        </div>
+      </article>
+      <article class="project-row">
+        <p class="project-category">Forecasting &amp; Scenario Analysis</p>
+        <h3>CFP Forecast Lab</h3>
+        <p class="description">How does one conference championship change the playoff field? I built a simulator and neural ranking model that let readers compare outcomes while holding the other games’ random draws fixed.</p>
+        <div class="project-bottom">
+          <p class="technologies">Python &middot; PyTorch &middot; Monte Carlo</p>
+          <a href="projects/cfp-forecast-lab.html" aria-label="View project: CFP Forecast Lab">View project &rarr;</a>
+        </div>
+      </article>
+      <article class="project-row">
+        <p class="project-category">Statistical Research</p>
+        <h3>PGA Tour Putting Research</h3>
+        <p class="description">Do golfers rebound above their usual level after a poor putting round? I compared consecutive rounds against each golfer’s historical baseline and found no systematic overshoot.</p>
+        <div class="project-bottom">
+          <p class="technologies">Python &middot; Regression &middot; Forecast validation</p>
+          <a href="projects/pga-tour-putting.html" aria-label="View project: PGA Tour Putting Research">View project &rarr;</a>
+        </div>
+      </article>
     </section>
 
     <section id="additional-projects-section" class="projects-section" aria-labelledby="additional-title">
       <div class="section-heading"><h2 id="additional-title">Additional Projects</h2></div>
-      <div id="additional-projects"></div>
-      <noscript>
-        <ul class="project-links">
-          <li><a href="projects/truck-compliance.html">DriveComply</a></li>
-          <li><a href="projects/butler-football.html">Butler Football Analytics</a></li>
-          <li><a href="projects/gigachat.html">GigaChat</a></li>
-          <li><a href="projects/ihsaa-handbook-chatbot.html">IHSAA Handbook Chatbot</a></li>
-          <li><a href="projects/806ology.html">806ology</a></li>
-        </ul>
-      </noscript>
+      <article class="project-row">
+        <p class="project-category">Infosys InStep</p>
+        <h3>DriveComply</h3>
+        <p class="description">How can drivers plan rest stops along a route? I built direction-aware stop planning, Google Maps export, and a compliance chatbot for our team’s trucking application.</p>
+        <div class="project-bottom">
+          <p class="technologies">React &middot; Flask &middot; Google Maps</p>
+          <a href="projects/truck-compliance.html" aria-label="View project: DriveComply">View project &rarr;</a>
+        </div>
+      </article>
+      <article class="project-row">
+        <p class="project-category">Coaching Reports</p>
+        <h3>Butler Football Analytics</h3>
+        <p class="description">I tracked and shared snap counts with coaches, built special-teams timing dashboards, and maintained a running practice-play log.</p>
+        <div class="project-bottom">
+          <p class="technologies">Excel &middot; Tableau &middot; Live statistics</p>
+          <a href="projects/butler-football.html" aria-label="View project: Butler Football Analytics">View project &rarr;</a>
+        </div>
+      </article>
+      <article class="project-row">
+        <p class="project-category">Backend Development</p>
+        <h3>GigaChat</h3>
+        <p class="description">I built ASP.NET Core API endpoints, set up SQL Server, and worked with Entity Framework Core for our team’s messaging application. I completed 22 of our 36 user stories.</p>
+        <div class="project-bottom">
+          <p class="technologies">C# &middot; ASP.NET Core &middot; Entity Framework Core</p>
+          <a href="projects/gigachat.html" aria-label="View project: GigaChat">View project &rarr;</a>
+        </div>
+      </article>
+      <article class="project-row">
+        <p class="project-category">Butler EPICS Team Project</p>
+        <h3>IHSAA Handbook Chatbot</h3>
+        <p class="description">I led the team and integrated components for a Flask chatbot that answered Indiana high school athletics rules questions with citations to the handbook.</p>
+        <div class="project-bottom">
+          <p class="technologies">Python &middot; Flask &middot; Source citations</p>
+          <a href="projects/ihsaa-handbook-chatbot.html" aria-label="View project: IHSAA Handbook Chatbot">View project &rarr;</a>
+        </div>
+      </article>
+      <article class="project-row">
+        <p class="project-category">NCAA Basketball Rankings · Invitation-only Beta</p>
+        <h3>806ology</h3>
+        <p class="description">I built scheduled data refreshes and snapshot validation for an in-season basketball rankings and bracket projection site that keeps serving its last valid forecast when incoming data fails checks.</p>
+        <div class="project-bottom">
+          <p class="technologies">Python &middot; Data validation &middot; Versioned snapshots</p>
+          <a href="projects/806ology.html" aria-label="View project: 806ology">View project &rarr;</a>
+        </div>
+      </article>
     </section>
 
     <section id="education" class="about-section" aria-labelledby="education-title">
