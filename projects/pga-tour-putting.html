@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PGA Tour Putting Research | Max Feltner</title>
+  <meta name="description" content="A study of whether golfers putt above their historical baseline after a poor round, with chronological validation and holdout results.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header container">
+    <a class="wordmark" href="../index.html">Max Feltner</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../coursework.html">Coursework</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main" class="container" tabindex="-1">
+    <header class="detail-header">
+      <a class="back-link" href="../index.html#projects">All projects</a>
+      <p class="eyebrow">Probability &amp; Forecast Validation</p>
+      <h1>PGA Tour Putting Research</h1>
+      <p class="detail-summary">After an unusually poor putting round, do golfers rebound above their usual level in the next round?</p>
+    </header>
+    <div class="detail-layout">
+      <section class="detail-section">
+        <h2>A baseline set before the tournament</h2>
+        <p>I built a baseline from each golfer’s last 100 eligible putting rounds, all played before the target tournament. Using <a href="https://datagolf.com/">Data Golf</a> strokes-gained putting data, I measured how far above or below that same baseline a golfer finished in Rounds 1 and 2 of eligible single-course PGA Tour events. A positive deviation means the golfer putted better than their historical average.</p>
+        <p>In development, after a first round more than three strokes below baseline, <strong>97.3%</strong> of second rounds improved and <strong>46.8%</strong> exceeded baseline. I found no systematic overshoot.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Round-to-round association</h2>
+        <p>I estimated how much the Round 2 deviation changed per stroke of Round 1 deviation. A negative slope would indicate that lower first-round deviations were associated with higher second-round deviations.</p>
+        <table>
+          <caption>Regression slope by evaluation period, in strokes per stroke</caption>
+          <thead><tr><th scope="col">Period</th><th scope="col">Round pairs</th><th scope="col">Slope (95% CI)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Development, 2004–2022</th><td>47,085</td><td>+0.0302 <span class="interval">[+0.0209, +0.0395]</span></td></tr>
+            <tr><th scope="row">Validation, 2023–2024</th><td>5,418</td><td>−0.0052 <span class="interval">[−0.0341, +0.0237]</span></td></tr>
+            <tr><th scope="row">Holdout, 2025–2026</th><td>5,567</td><td>+0.0357 <span class="interval">[+0.0074, +0.0641]</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="detail-section">
+        <h2>Choosing a forecast</h2>
+        <p>I compared the historical baseline with a forecast adjusted for Round 1. The adjustment worsened validation root mean squared error (RMSE) from 1.699795 to 1.700745 strokes. Holdout RMSE fell from 1.685423 to 1.684343 strokes, an improvement of about one thousandth of a stroke. The paired error interval included zero. I kept the historical baseline as the selected forecast.</p>
+        <p>Both deviations subtract the same estimated baseline. If that estimate is too high or too low, both deviations shift in the same direction. This shared error can contribute to a positive association.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer container"><p>Max Feltner</p><a href="../index.html#projects">All projects</a></footer>
+</body>
+</html>

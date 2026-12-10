@@ -1,53 +1,84 @@
-// Keep this array in the desired display order. All paths are relative to index.html.
+// The array order determines display order within each section.
 const projects = [
   {
     id: "ncaa-model",
     title: "NCAA Tournament Selection & Seeding Model",
-    category: "Predictive Modeling / Sports Analytics",
-    description: "Primary model creator for a four-person Butler team: designed a season-weighted GAM ensemble and repeatable data pipeline for the 2026 Men's Final Four Analytics Challenge. The team finished fourth, predicting 67 of 68 selections and 46 exact seed lines.",
-    technologies: ["R", "Generalized Additive Models", "Ensemble Modeling", "Tableau"],
-    status: "", featured: true,
-    pagePath: "projects/ncaa-model.html",
-    imagePath: null, githubUrl: null, demoUrl: null
+    category: "Predictive Modeling",
+    description: "Which teams will make the 68-team field? I designed the model and data pipeline for our four-person Butler team. We predicted 67 of 68 selections and finished fourth in the 2026 Men’s Final Four Analytics Challenge.",
+    technologies: ["R","Generalized additive models","Ensembles"],
+    featured: true,
+    pagePath: "projects/ncaa-model.html"
+  },
+  {
+    id: "golf-dispersion",
+    title: "College Golf Intelligence",
+    category: "Decision Support",
+    description: "Where should a coach spend limited practice time? I built a Warren Golf Course scouting dashboard using 504 player-rounds and 9,072 hole scores to help coaches decide which holes to practice and what to rehearse.",
+    technologies: ["JavaScript","Scoring distributions","Simulation"],
+    featured: true,
+    pagePath: "projects/golf-dispersion.html"
   },
   {
     id: "cfp-forecast-lab",
     title: "CFP Forecast Lab",
-    category: "Machine Learning / Sports Analytics",
-    description: "Independently designed and implemented a college football forecasting application, from the modeling and data pipeline to the backend and interface. Combines SP+ game predictions, Monte Carlo season simulation, and neural committee rankings with interactive playoff scenarios.",
-    technologies: ["Python", "PyTorch", "React", "TypeScript"],
-    status: "Ongoing", featured: true,
-    pagePath: "projects/cfp-forecast-lab.html",
-    imagePath: "assets/images/cfp-forecast-lab-bracket.png", githubUrl: null, demoUrl: "https://cfpforecastlab.com/"
+    category: "Forecasting & Scenario Analysis",
+    description: "How does one conference championship change the playoff field? I built a simulator and neural ranking model that let readers compare outcomes while holding the other games’ random draws fixed.",
+    technologies: ["Python","PyTorch","Monte Carlo"],
+    featured: true,
+    pagePath: "projects/cfp-forecast-lab.html"
   },
   {
-    id: "golf-dispersion",
-    title: "College Golf Shot Dispersion Model",
-    category: "Statistical Modeling / Golf Analytics",
-    description: "Built a tee-shot dispersion model from 35,359 usable Korn Ferry Tour shot observations and a Monte Carlo aiming prototype for Warren Golf Course. Compared modeled hole difficulty with historical college tournament scoring; ongoing research extends the frozen V1 model.",
-    technologies: ["Python", "JavaScript", "Statistical Modeling", "Monte Carlo Simulation"],
-    status: "Ongoing", featured: true,
-    pagePath: "projects/golf-dispersion.html",
-    imagePath: null, githubUrl: null, demoUrl: null
+    id: "pga-tour-putting",
+    title: "PGA Tour Putting Research",
+    category: "Statistical Research",
+    description: "Do golfers rebound above their usual level after a poor putting round? I compared consecutive rounds against each golfer’s historical baseline and found no systematic overshoot.",
+    technologies: ["Python","Regression","Forecast validation"],
+    featured: true,
+    pagePath: "projects/pga-tour-putting.html"
+  },
+  {
+    id: "truck-compliance",
+    title: "DriveComply",
+    category: "Infosys InStep",
+    description: "How can drivers plan rest stops along a route? I built direction-aware stop planning, Google Maps export, and a compliance chatbot for our team’s trucking application.",
+    technologies: ["React","Flask","Google Maps"],
+    featured: false,
+    pagePath: "projects/truck-compliance.html"
   },
   {
     id: "butler-football",
     title: "Butler Football Analytics",
-    category: "Sports Analytics / Reporting",
-    description: "Collaborated with Butler Football's statistics team on individual player rep tracking, special-teams statistics and timing dashboards, and live game records for coaching review. Used Excel for tracking and sharing, Tableau for dashboards, and Python for internal scripts.",
-    technologies: ["Excel", "Tableau", "Python"],
-    status: "", featured: true,
-    pagePath: "projects/butler-football.html",
-    imagePath: null, githubUrl: null, demoUrl: null
+    category: "Coaching Reports",
+    description: "I tracked and shared snap counts with coaches, built special-teams timing dashboards, and maintained a running practice-play log.",
+    technologies: ["Excel","Tableau","Live statistics"],
+    featured: false,
+    pagePath: "projects/butler-football.html"
   },
   {
-    id: "truck-compliance",
-    title: "Truck Compliance Optimizer",
-    category: "Full-Stack Development / Geospatial Applications",
-    description: "Implemented direction-aware rest-stop planning, Google Maps route export, and a React/Flask compliance chatbot for DriveComply during an Infosys InStep internship. Built login and registration interfaces and contributed early dashboard and compliance prototypes within a three-developer team.",
-    technologies: ["React", "Python", "Flask", "Google Maps", "OpenAI Assistants API"],
-    status: "", featured: true,
-    pagePath: "projects/truck-compliance.html",
-    imagePath: null, githubUrl: null, demoUrl: null
+    id: "gigachat",
+    title: "GigaChat",
+    category: "Backend Development",
+    description: "I built ASP.NET Core API endpoints, set up SQL Server, and worked with Entity Framework Core for our team’s messaging application. I completed 22 of our 36 user stories.",
+    technologies: ["C#","ASP.NET Core","Entity Framework Core"],
+    featured: false,
+    pagePath: "projects/gigachat.html"
+  },
+  {
+    id: "ihsaa-handbook-chatbot",
+    title: "IHSAA Handbook Chatbot",
+    category: "Butler EPICS Team Project",
+    description: "I led the team and integrated components for a Flask chatbot that answered Indiana high school athletics rules questions with citations to the handbook.",
+    technologies: ["Python","Flask","Source citations"],
+    featured: false,
+    pagePath: "projects/ihsaa-handbook-chatbot.html"
+  },
+  {
+    id: "806ology",
+    title: "806ology",
+    category: "NCAA Basketball Rankings · Invitation-only Beta",
+    description: "I built scheduled data refreshes and snapshot validation for an in-season basketball rankings and bracket projection site that keeps serving its last valid forecast when incoming data fails checks.",
+    technologies: ["Python","Data validation","Versioned snapshots"],
+    featured: false,
+    pagePath: "projects/806ology.html"
   }
 ];

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>806ology | Max Feltner</title>
+  <meta name="description" content="An invitation-only beta for NCAA men’s basketball rankings and bracket projections, with scheduled refreshes and validated data snapshots.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header container">
+    <a class="wordmark" href="../index.html">Max Feltner</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../coursework.html">Coursework</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main" class="container" tabindex="-1">
+    <header class="detail-header">
+      <a class="back-link" href="../index.html#projects">All projects</a>
+      <p class="eyebrow">NCAA Basketball Rankings · Invitation-only Beta</p>
+      <h1>806ology</h1>
+      <p class="detail-summary">How can a basketball projection site update on schedule when incoming data is incomplete or inconsistent?</p>
+    </header>
+    <div class="detail-layout">
+      <section class="detail-section">
+        <h2>Keeping rankings available between refreshes</h2>
+        <p>I built an in-season rankings and bracket projection site following our <a href="ncaa-model.html">2026 tournament competition project</a>. I set up scheduled refreshes, versioned the data snapshots, and added schema and anomaly checks before new data can feed the published forecast. If incoming data fails a check, the site holds that version for review and keeps serving the last valid forecast.</p>
+        <p>The site is in an invitation-only private beta. Its forecasts depend on when the outside data sources update and which updates pass validation.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer container"><p>Max Feltner</p><a href="../index.html#projects">All projects</a></footer>
+</body>
+</html>
