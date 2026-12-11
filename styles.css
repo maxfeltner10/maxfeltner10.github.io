@@ -42,7 +42,6 @@
 .education-school{font-size:1.1rem;letter-spacing:0;margin:0 0 8px}
 .education-school span{font-size:14px;font-weight:400;color:var(--muted);margin-left:8px}
 .education-examples{color:var(--muted);font-size:14px}
-.homepage .about-section + .about-section{padding-top:28px}
 .detail-section caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:8px}
 .detail-section table{margin:18px 0}
 .detail-section th,.detail-section td{vertical-align:top;overflow-wrap:break-word}

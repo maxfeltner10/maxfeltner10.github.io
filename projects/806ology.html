@@ -15,7 +15,6 @@
       <a href="../index.html#projects">Projects</a>
       <a href="../index.html#education">Education</a>
       <a href="../coursework.html">Coursework</a>
-      <a href="../index.html#about">About</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
   </header>
@@ -24,13 +23,12 @@
       <a class="back-link" href="../index.html#projects">All projects</a>
       <p class="eyebrow">NCAA Basketball Rankings · Invitation-only Beta</p>
       <h1>806ology</h1>
-      <p class="detail-summary">How can a basketball projection site update on schedule when incoming data is incomplete or inconsistent?</p>
+      <p class="detail-summary">I built an in-season basketball rankings and bracket projection site after our <a href="ncaa-model.html">2026 tournament competition project</a>.</p>
     </header>
     <div class="detail-layout">
       <section class="detail-section">
-        <h2>Keeping rankings available between refreshes</h2>
-        <p>I built an in-season rankings and bracket projection site following our <a href="ncaa-model.html">2026 tournament competition project</a>. I set up scheduled refreshes, versioned the data snapshots, and added schema and anomaly checks before new data can feed the published forecast. If incoming data fails a check, the site holds that version for review and keeps serving the last valid forecast.</p>
-        <p>The site is in an invitation-only private beta. Its forecasts depend on when the outside data sources update and which updates pass validation.</p>
+        <h2>Scheduled data updates</h2>
+        <p>I scheduled the refreshes, saved each update as a versioned snapshot, and added schema and anomaly checks. If a snapshot fails a check, the site holds it for review and keeps showing the last valid forecast.</p>
       </section>
     </div>
   </main>

@@ -15,15 +15,14 @@
       <a href="#projects">Projects</a>
       <a href="#education">Education</a>
       <a href="coursework.html">Coursework</a>
-      <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
   <main id="main" class="container" tabindex="-1">
-    <section class="intro" aria-labelledby="intro-title">
+    <section id="about" class="intro" aria-labelledby="intro-title">
       <h1 id="intro-title">Max Feltner</h1>
       <p class="professional-title">Data Scientist &amp; Software Engineer</p>
-      <p class="intro-description">I build statistical models and software that turn data into decisions. My work includes forecasting, applied statistical research, and full-stack development.</p>
+      <p class="intro-description">I work at Infosys.</p>
     </section>
 
     <section id="projects" class="projects-section" aria-labelledby="featured-title">
@@ -34,16 +33,16 @@
       <article class="project-row">
         <p class="project-category">Predictive Modeling</p>
         <h3>NCAA Tournament Selection &amp; Seeding Model</h3>
-        <p class="description">Which teams will make the 68-team field? I designed the model and data pipeline for our four-person Butler team. We predicted 67 of 68 selections and finished fourth in the 2026 Men’s Final Four Analytics Challenge.</p>
+        <p class="description">I designed the selection model and data pipeline for our four-person Butler team. We picked 67 of the 68 teams in the field and finished fourth in the 2026 Men’s Final Four Analytics Challenge.</p>
         <div class="project-bottom">
           <p class="technologies">R &middot; Generalized additive models &middot; Ensembles</p>
           <a href="projects/ncaa-model.html" aria-label="View project: NCAA Tournament Selection &amp; Seeding Model">View project &rarr;</a>
         </div>
       </article>
       <article class="project-row">
-        <p class="project-category">Decision Support</p>
+        <p class="project-category">Golf Analytics</p>
         <h3>College Golf Intelligence</h3>
-        <p class="description">Where should a coach spend limited practice time? I built a Warren Golf Course scouting dashboard using 504 player-rounds and 9,072 hole scores to help coaches decide which holes to practice and what to rehearse.</p>
+        <p class="description">I built a dashboard to help coaches plan practice rounds at Warren Golf Course. It compares scoring on all 18 holes using 504 player-rounds and 9,072 hole scores.</p>
         <div class="project-bottom">
           <p class="technologies">JavaScript &middot; Scoring distributions &middot; Simulation</p>
           <a href="projects/golf-dispersion.html" aria-label="View project: College Golf Intelligence">View project &rarr;</a>
@@ -52,7 +51,7 @@
       <article class="project-row">
         <p class="project-category">Forecasting &amp; Scenario Analysis</p>
         <h3>CFP Forecast Lab</h3>
-        <p class="description">How does one conference championship change the playoff field? I built a simulator and neural ranking model that let readers compare outcomes while holding the other games’ random draws fixed.</p>
+        <p class="description">I built a simulator that shows how a different conference champion can change the playoff field. It holds the random draws for other games fixed and uses a neural model trained on committee rankings.</p>
         <div class="project-bottom">
           <p class="technologies">Python &middot; PyTorch &middot; Monte Carlo</p>
           <a href="projects/cfp-forecast-lab.html" aria-label="View project: CFP Forecast Lab">View project &rarr;</a>
@@ -61,7 +60,7 @@
       <article class="project-row">
         <p class="project-category">Statistical Research</p>
         <h3>PGA Tour Putting Research</h3>
-        <p class="description">Do golfers rebound above their usual level after a poor putting round? I compared consecutive rounds against each golfer’s historical baseline and found no systematic overshoot.</p>
+        <p class="description">I used 100 prior rounds to estimate each golfer’s usual putting. In the development sample, after first rounds more than three strokes below that baseline, 97.3% of second rounds improved and 46.8% exceeded it.</p>
         <div class="project-bottom">
           <p class="technologies">Python &middot; Regression &middot; Forecast validation</p>
           <a href="projects/pga-tour-putting.html" aria-label="View project: PGA Tour Putting Research">View project &rarr;</a>
@@ -74,7 +73,7 @@
       <article class="project-row">
         <p class="project-category">Infosys InStep</p>
         <h3>DriveComply</h3>
-        <p class="description">How can drivers plan rest stops along a route? I built direction-aware stop planning, Google Maps export, and a compliance chatbot for our team’s trucking application.</p>
+        <p class="description">I built a planner that finds rest stops along a truck route and exports them to Google Maps. I also built the compliance chatbot for our team’s app.</p>
         <div class="project-bottom">
           <p class="technologies">React &middot; Flask &middot; Google Maps</p>
           <a href="projects/truck-compliance.html" aria-label="View project: DriveComply">View project &rarr;</a>
@@ -101,7 +100,7 @@
       <article class="project-row">
         <p class="project-category">Butler EPICS Team Project</p>
         <h3>IHSAA Handbook Chatbot</h3>
-        <p class="description">I led the team and integrated components for a Flask chatbot that answered Indiana high school athletics rules questions with citations to the handbook.</p>
+        <p class="description">I led the team and integrated the Flask chatbot. It answered questions about Indiana high school athletics rules and cited the handbook.</p>
         <div class="project-bottom">
           <p class="technologies">Python &middot; Flask &middot; Source citations</p>
           <a href="projects/ihsaa-handbook-chatbot.html" aria-label="View project: IHSAA Handbook Chatbot">View project &rarr;</a>
@@ -110,7 +109,7 @@
       <article class="project-row">
         <p class="project-category">NCAA Basketball Rankings · Invitation-only Beta</p>
         <h3>806ology</h3>
-        <p class="description">I built scheduled data refreshes and snapshot validation for an in-season basketball rankings and bracket projection site that keeps serving its last valid forecast when incoming data fails checks.</p>
+        <p class="description">I built a basketball rankings and bracket projection site with scheduled data refreshes. It keeps using the last valid forecast when new data fails validation.</p>
         <div class="project-bottom">
           <p class="technologies">Python &middot; Data validation &middot; Versioned snapshots</p>
           <a href="projects/806ology.html" aria-label="View project: 806ology">View project &rarr;</a>
@@ -130,11 +129,6 @@
         </ul>
         <a class="text-link" href="coursework.html">View selected coursework →</a>
       </div>
-    </section>
-
-    <section id="about" class="about-section" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <div><p>I work at Infosys. In my project work, I follow a question from the source data through model evaluation to a decision a reader can inspect.</p></div>
     </section>
 
     <section id="contact" class="contact-section" aria-labelledby="contact-title">

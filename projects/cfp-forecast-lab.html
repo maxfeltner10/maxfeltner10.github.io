@@ -15,7 +15,6 @@
       <a href="../index.html#projects">Projects</a>
       <a href="../index.html#education">Education</a>
       <a href="../coursework.html">Coursework</a>
-      <a href="../index.html#about">About</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
   </header>
@@ -24,23 +23,23 @@
       <a class="back-link" href="../index.html#projects">All projects</a>
       <p class="eyebrow">Forecasting &amp; Scenario Analysis</p>
       <h1>CFP Forecast Lab</h1>
-      <p class="detail-summary">How does changing one conference championship result affect which teams make the College Football Playoff?</p>
+      <p class="detail-summary">I built a simulator and website to show how changing a conference championship result affects the College Football Playoff field.</p>
     </header>
     <div class="detail-layout">
       <section class="detail-section">
         <h2>From game ratings to the playoff field</h2>
-        <p>I built the forecasting pipeline and web application. The pipeline converts SP+ team-strength ratings into win probabilities, then draws the remaining game results repeatedly in a Monte Carlo simulation. Each simulated season resolves conference titles, uses a neural model trained on committee rankings to score the teams, and applies playoff qualification and seeding rules to build a 12-team bracket.</p>
+        <p>The simulator converts SP+ team-strength ratings into win probabilities and samples the remaining game results. For each simulated season, it determines the conference champions, ranks teams with a neural model trained on committee rankings, and applies playoff rules to build a 12-team bracket.</p>
       </section>
 
       <section class="detail-section" id="scenario-design">
         <h2>Saved scenarios that can be replayed</h2>
-        <p>I built paired scenarios so readers can change the outcome of one game while keeping the random draws for the other games fixed. That makes the comparison less sensitive to the luck of drawing different seasons in each run. The change can still alter downstream matchups and rankings.</p>
+        <p>To compare two outcomes of a game, I reuse the same random draws for the other games in both runs. This reduces simulation noise while allowing the changed result to affect later matchups and rankings.</p>
         <p>I pinned the data snapshot, the calibration that converts rating differences to win probabilities, and the committee model version for saved scenarios. A composite foreign key checks the snapshot and calibration together, so the database rejects a pairing with a calibration from a different snapshot.</p>
       </section>
 
       <section class="detail-section">
         <h2>December 3, 2026 replay</h2>
-        <p>In the archived December 3 edition, I counted how often New Mexico and UTSA qualified across all 1,000 simulated seasons and in the subset where North Texas beat UTSA for the American Conference title. This replay filters the original simulation draws by winner.</p>
+        <p>I counted playoff appearances for New Mexico and UTSA in all 1,000 simulations from December 3 and in the 386 where North Texas beat UTSA for the American Conference title.</p>
         <table>
           <caption>Playoff qualification in the same archived edition</caption>
           <thead><tr><th scope="col">Team</th><th scope="col">All simulations</th><th scope="col">North Texas wins</th></tr></thead>
@@ -53,8 +52,8 @@
 
       <section class="detail-section">
         <h2>Selection Day comparison</h2>
-        <p>The archived December 6 edition resolved a bracket in all 1,000 simulations after the title games were final. It matched <strong>11 of 12</strong> teams in the <a href="https://collegefootballplayoff.com/sports/2026/8/9/bracket-place-holder?v=1">official Selection Day bracket</a>. The mean absolute seed error among those 11 teams was <strong>2.0</strong> seed positions. The model gave the remaining spot to UTSA, and the committee selected Boise State.</p>
-        <p>Bracket completion measures whether the rules produced a field in each simulation. The archived comparison measures agreement with the committee for one season. The probabilities depend on the game calibration and a fixed model of committee behavior.</p>
+        <p>All 1,000 simulations in the December 6 archive produced the same bracket after the title games were final. It matched <strong>11 of 12</strong> teams in the <a href="https://collegefootballplayoff.com/sports/2026/8/9/bracket-place-holder?v=1">official Selection Day bracket</a>. The mean absolute seed error among those 11 teams was <strong>2.0</strong> seed positions. The model gave the remaining spot to UTSA, and the committee selected Boise State.</p>
+        <p>The comparison covers one season. The probabilities depend on how the simulator converts ratings into win probabilities and how its ranking model estimates the committee’s choices.</p>
       </section>
     </div>
   </main>

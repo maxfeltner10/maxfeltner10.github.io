@@ -4,7 +4,7 @@ const projects = [
     id: "ncaa-model",
     title: "NCAA Tournament Selection & Seeding Model",
     category: "Predictive Modeling",
-    description: "Which teams will make the 68-team field? I designed the model and data pipeline for our four-person Butler team. We predicted 67 of 68 selections and finished fourth in the 2026 Men’s Final Four Analytics Challenge.",
+    description: "I designed the selection model and data pipeline for our four-person Butler team. We picked 67 of the 68 teams in the field and finished fourth in the 2026 Men’s Final Four Analytics Challenge.",
     technologies: ["R","Generalized additive models","Ensembles"],
     featured: true,
     pagePath: "projects/ncaa-model.html"
@@ -12,8 +12,8 @@ const projects = [
   {
     id: "golf-dispersion",
     title: "College Golf Intelligence",
-    category: "Decision Support",
-    description: "Where should a coach spend limited practice time? I built a Warren Golf Course scouting dashboard using 504 player-rounds and 9,072 hole scores to help coaches decide which holes to practice and what to rehearse.",
+    category: "Golf Analytics",
+    description: "I built a dashboard to help coaches plan practice rounds at Warren Golf Course. It compares scoring on all 18 holes using 504 player-rounds and 9,072 hole scores.",
     technologies: ["JavaScript","Scoring distributions","Simulation"],
     featured: true,
     pagePath: "projects/golf-dispersion.html"
@@ -22,7 +22,7 @@ const projects = [
     id: "cfp-forecast-lab",
     title: "CFP Forecast Lab",
     category: "Forecasting & Scenario Analysis",
-    description: "How does one conference championship change the playoff field? I built a simulator and neural ranking model that let readers compare outcomes while holding the other games’ random draws fixed.",
+    description: "I built a simulator that shows how a different conference champion can change the playoff field. It holds the random draws for other games fixed and uses a neural model trained on committee rankings.",
     technologies: ["Python","PyTorch","Monte Carlo"],
     featured: true,
     pagePath: "projects/cfp-forecast-lab.html"
@@ -31,7 +31,7 @@ const projects = [
     id: "pga-tour-putting",
     title: "PGA Tour Putting Research",
     category: "Statistical Research",
-    description: "Do golfers rebound above their usual level after a poor putting round? I compared consecutive rounds against each golfer’s historical baseline and found no systematic overshoot.",
+    description: "I used 100 prior rounds to estimate each golfer’s usual putting. In the development sample, after first rounds more than three strokes below that baseline, 97.3% of second rounds improved and 46.8% exceeded it.",
     technologies: ["Python","Regression","Forecast validation"],
     featured: true,
     pagePath: "projects/pga-tour-putting.html"
@@ -40,7 +40,7 @@ const projects = [
     id: "truck-compliance",
     title: "DriveComply",
     category: "Infosys InStep",
-    description: "How can drivers plan rest stops along a route? I built direction-aware stop planning, Google Maps export, and a compliance chatbot for our team’s trucking application.",
+    description: "I built a planner that finds rest stops along a truck route and exports them to Google Maps. I also built the compliance chatbot for our team’s app.",
     technologies: ["React","Flask","Google Maps"],
     featured: false,
     pagePath: "projects/truck-compliance.html"
@@ -67,7 +67,7 @@ const projects = [
     id: "ihsaa-handbook-chatbot",
     title: "IHSAA Handbook Chatbot",
     category: "Butler EPICS Team Project",
-    description: "I led the team and integrated components for a Flask chatbot that answered Indiana high school athletics rules questions with citations to the handbook.",
+    description: "I led the team and integrated the Flask chatbot. It answered questions about Indiana high school athletics rules and cited the handbook.",
     technologies: ["Python","Flask","Source citations"],
     featured: false,
     pagePath: "projects/ihsaa-handbook-chatbot.html"
@@ -76,7 +76,7 @@ const projects = [
     id: "806ology",
     title: "806ology",
     category: "NCAA Basketball Rankings · Invitation-only Beta",
-    description: "I built scheduled data refreshes and snapshot validation for an in-season basketball rankings and bracket projection site that keeps serving its last valid forecast when incoming data fails checks.",
+    description: "I built a basketball rankings and bracket projection site with scheduled data refreshes. It keeps using the last valid forecast when new data fails validation.",
     technologies: ["Python","Data validation","Versioned snapshots"],
     featured: false,
     pagePath: "projects/806ology.html"
