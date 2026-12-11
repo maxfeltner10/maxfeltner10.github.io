@@ -30,26 +30,22 @@
       <section class="detail-section">
         <h2>Hand-tracing and checking the course map</h2>
         <p>I marked tees and green centers, traced playing lines and terrain boundaries, measured each hole’s image scale, and reviewed the proposed tree polygons. I measured all <strong>18 holes</strong> and completed the geometry needed to simulate driver strategy on <strong>14 par 4s and par 5s</strong>.</p>
-        <figure class="warren-figure warren-figure-narrow">
-          <a href="../assets/figures/warren/warren-tracer-capture.png"><img src="../assets/figures/warren/warren-tracer-capture.png" width="1600" height="1930" loading="lazy" decoding="async" alt="Hole 8 in the tracing tool with editable boundaries for the fairway, bunkers, and trees. A pink line marks the measured 434-yard distance between the two scale points."></a>
-          <figcaption>The tracing tool shows Hole 8’s edit handles, tee and green marks, and two-point scale measurement.</figcaption>
-        </figure>
         <p>On Hole 2, I used a <strong>442-yard</strong> straight-line reference to convert image pixels to yards. The scorecard lists <strong>462 yards</strong> along the playing route.</p>
-        <details class="warren-figure-details">
-          <summary>See Hole 2’s traced geometry</summary>
-          <figure class="warren-figure">
-            <a href="../assets/figures/warren/warren-hand-trace-to-aim.png"><img src="../assets/figures/warren/warren-hand-trace-to-aim.png" width="1750" height="1365" loading="lazy" decoding="async" alt="Traced map of Hole 2 with boundaries for the fairway, bunkers, trees, and green. Two aim lines run from the tee to the same planned distance."></a>
-            <figcaption>The simulator uses these boundaries to classify where shots finish. <a href="#hole-2-strategy">See the simulated landings</a></figcaption>
-          </figure>
-        </details>
+        <figure class="warren-figure">
+          <a href="../assets/figures/warren/warren-hand-trace-to-aim.png"><img src="../assets/figures/warren/warren-hand-trace-to-aim.png" width="1750" height="1365" loading="lazy" decoding="async" alt="Traced map of Hole 2 with boundaries for the fairway, bunkers, trees, and green. Two aim lines run from the tee to the same planned distance."></a>
+          <figcaption><strong>Hole 2’s traced map.</strong> The simulator uses these boundaries to classify where shots finish. <a href="#hole-2-strategy">See the simulated landings</a></figcaption>
+        </figure>
         <p>In a separate OpenStreetMap cross-check, I aligned the Hole 8 tracing using six bunkers and one green. I held the tee out of the alignment, and the traced tee landed <strong>1.5 yards</strong> from the mapped tee centroid. Across 13 comparable holes, the median absolute scale difference was <strong>0.65%</strong>.</p>
-        <details class="warren-figure-details">
-          <summary>See the Hole 8 alignment and tee check</summary>
-          <figure class="warren-figure warren-figure-narrow">
-            <a href="../assets/figures/warren/warren-trace-alignment.png"><img src="../assets/figures/warren/warren-trace-alignment.png" width="1400" height="1583" loading="lazy" decoding="async" alt="Solid tracing outlines overlaid on dashed OpenStreetMap outlines. The zoomed tee inset shows the traced tee and mapped tee center 1.5 yards apart."></a>
-            <figcaption>On Hole 8, the fitted scale was 0.2691 yards per pixel versus the measured 0.2708. The inset shows the tee, which was held out of the fit. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+        <div class="warren-figure-pair">
+          <figure class="warren-figure">
+            <a href="../assets/figures/warren/warren-tracer-capture.png"><img src="../assets/figures/warren/warren-tracer-capture.png" width="1600" height="1930" loading="lazy" decoding="async" alt="Hole 8 in the tracing tool with editable boundaries for the fairway, bunkers, and trees. A pink line marks the measured 434-yard distance between the two scale points."></a>
+            <figcaption><strong>Hole 8 in the tracing tool.</strong> The edit handles show the terrain boundaries, and the pink line connects the two scale points.</figcaption>
           </figure>
-        </details>
+          <figure class="warren-figure">
+            <a href="../assets/figures/warren/warren-trace-alignment.png"><img src="../assets/figures/warren/warren-trace-alignment.png" width="1400" height="1583" loading="lazy" decoding="async" alt="Solid tracing outlines overlaid on dashed OpenStreetMap outlines. The zoomed tee inset shows the traced tee and mapped tee center 1.5 yards apart."></a>
+            <figcaption><strong>Hole 8 alignment check.</strong> The fitted scale was 0.2691 yards per pixel versus the measured 0.2708. The inset shows the tee held out of the fit. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="detail-section">
@@ -118,14 +114,16 @@
       </section>
 
       <section class="detail-section">
-        <h2>What I tested and kept</h2>
-        <p>In the tournament scorecards, Warren’s two par 5s, Holes 5 and 17, played <strong>0.12 and 0.23 strokes harder</strong> than the model estimated, respectively.</p>
-        <figure class="warren-figure">
-          <a href="../assets/figures/warren/warren-observed-vs-modeled.png"><img src="../assets/figures/warren/warren-observed-vs-modeled.png" width="1925" height="1155" loading="lazy" decoding="async" alt="Two scatterplots compare observed and modeled scoring on 14 holes, in total strokes and relative to par. The two par 5s, Holes 5 and 17, are above the line of agreement."></a>
-          <figcaption>Each pair of marks compares two modeled aims with the same observed scoring average for a hole. The observed averages pool the 2024 and 2025 tournaments.</figcaption>
-        </figure>
-        <p>In a separate test on held-out tee shots, fitting individual shot patterns produced small, inconsistent gains, so I kept the shared baseline.</p>
-        <p>A later preview tested two synthetic profiles on Hole 3. Reusing the original aim and distance cost 0.00171 modeled strokes for one profile, within the 0.02-stroke tolerance, and 0.02366 for the other, just outside it. Individual aiming recommendations still need shot-level testing with intended targets.</p>
+        <h2>What the data could tell me</h2>
+        <p>I compared the simulator’s scoring estimates with tournament averages from 14 holes at Warren. The biggest gap was on the par-5 17th, where players averaged <strong>0.23 strokes more</strong> than the model estimated. The scorecards gave me a way to check the scoring estimates. Testing the aim recommendations would require knowing where players intended to hit the ball and where their shots finished.</p>
+        <details class="warren-figure-details">
+          <summary>See the scoring comparison</summary>
+          <figure class="warren-figure">
+            <a href="../assets/figures/warren/warren-observed-vs-modeled.png"><img src="../assets/figures/warren/warren-observed-vs-modeled.png" width="1925" height="1155" loading="lazy" decoding="async" alt="Two scatterplots compare observed and modeled scoring on 14 holes, in total strokes and relative to par. The two par 5s, Holes 5 and 17, are above the line of agreement."></a>
+            <figcaption>Each pair of marks compares two modeled aims with the same observed scoring average for a hole. The observed averages pool the 2024 and 2025 tournaments.</figcaption>
+          </figure>
+        </details>
+        <p>I also tested whether fitting a separate shot pattern for each golfer improved predictions on tee shots held out of the fit. The gains were small and inconsistent, so I kept the shared baseline.</p>
       </section>
 
       <section class="detail-section">
