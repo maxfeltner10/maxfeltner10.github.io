@@ -214,3 +214,112 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.project-row--806ology {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(100px, 27vw, 190px);
+  column-gap: clamp(12px, 3vw, 26px);
+  align-items: start;
+}
+
+.project-row--806ology .project-preview {
+  grid-row: span 2;
+  margin: 0;
+}
+
+.project-preview img,
+.project-806ology .case-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.project-preview figcaption {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.project-806ology .detail-header {
+  padding: 24px 0 16px;
+}
+
+.project-806ology .back-link {
+  margin-bottom: 18px;
+}
+
+.project-806ology .detail-header h1 {
+  margin: 8px 0 12px;
+}
+
+.project-806ology .detail-summary {
+  margin-bottom: 10px;
+}
+
+.project-806ology .case-status {
+  margin: 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.project-806ology .detail-layout {
+  padding-top: 0;
+}
+
+.project-806ology .metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.project-806ology .metric strong {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  line-height: 1.25;
+}
+
+.project-806ology .metric span {
+  display: block;
+  line-height: 1.4;
+}
+
+.project-806ology .detail-section {
+  padding-top: 0;
+  margin-top: 28px;
+}
+
+.project-806ology .case-figure {
+  margin: 16px 0 0;
+}
+
+.project-806ology .case-figure + p {
+  margin-top: 16px;
+}
+
+.project-806ology .case-figure figcaption,
+.project-806ology .case-source {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.project-806ology .case-disclosure summary {
+  width: fit-content;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .project-row--806ology .project-preview {
+    grid-row: auto;
+  }
+
+  .project-row--806ology .project-bottom {
+    grid-column: 1 / -1;
+  }
+}

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>806ology | Max Feltner</title>
-  <meta name="description" content="An in-season college basketball analytics platform that forecasts NCAA Tournament selection, seeding, and advancement for 365 Division I programs.">
+  <meta name="description" content="How 806ology forecasts NCAA tournament outcomes for 365 teams and uses an offline research engine to study uncertainty across 32 conference tournaments.">
   <link rel="stylesheet" href="../styles.css">
 </head>
-<body>
+<body class="project-806ology">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header container">
     <a class="wordmark" href="../index.html">Max Feltner</a>
@@ -21,67 +21,94 @@
   <main id="main" class="container" tabindex="-1">
     <header class="detail-header">
       <a class="back-link" href="../index.html#projects">All projects</a>
-      <p class="eyebrow">Predictive Analytics · Monte Carlo Simulation · Data Engineering · Full-Stack Development</p>
+      <p class="eyebrow">College Basketball Forecasting</p>
       <h1>806ology</h1>
-      <p class="detail-summary">After our team placed fourth in the 2026 Men’s Final Four Analytics Challenge, I independently developed 806ology, an in-season college basketball platform that forecasts NCAA Tournament selection, seeding, and advancement probabilities. The platform grew out of our <a href="ncaa-model.html">tournament selection and seeding model</a>.</p>
-      <!-- Add the live 806ology link here once the deployment URL is available. -->
+      <p class="detail-summary">After my Butler team placed fourth in the undergraduate division of the <a href="ncaa-model.html">2026 NCAA Men’s Final Four Analytics Challenge</a>, I independently built 806ology to forecast which teams make the tournament, where they’re seeded, and how far they advance.</p>
+      <p class="case-status">Live invitation-only beta. Demonstration access available on request.</p>
     </header>
     <div class="detail-layout">
-      <div class="metrics metrics-four">
-        <div class="metric"><strong>365</strong><span>Division I programs modeled</span></div>
+      <div class="metrics">
+        <div class="metric"><strong>365</strong><span>Division I teams</span></div>
         <div class="metric"><strong>10,000</strong><span>Simulated seasons per forecast</span></div>
-        <div class="metric"><strong>32</strong><span>Conference tournament formats implemented</span></div>
-        <div class="metric"><strong>1,000+</strong><span>Automated Python tests</span></div>
+        <div class="metric"><strong>32</strong><span>Conference tournament engines in offline research</span></div>
       </div>
+      <figure class="case-figure">
+        <img src="../assets/images/806ology/A_hero_forecast_home_synthetic.webp" width="2720" height="2016" decoding="async" alt="806ology forecast dashboard with a red synthetic-data banner above projected top seeds, teams near the selection cutoff, and championship chances. All team names and results are invented.">
+        <figcaption>The forecast homepage with synthetic development data. Dates, team names, and probabilities are part of the test fixture. <a href="../assets/images/806ology/A_hero_forecast_home_synthetic.webp">Open the full-size dashboard</a>.</figcaption>
+      </figure>
 
       <section class="detail-section">
-        <h2>Predictive modeling</h2>
-        <p>I used generalized additive models (GAMs) to capture nonlinear relationships between team résumé metrics and historical NCAA Tournament selection and seeding decisions. I built a Monte Carlo simulator that samples the remaining games across thousands of possible seasons. The simulated outcomes estimate each team’s chances of making the tournament, receiving a given seed, and advancing through the bracket.</p>
+        <h2>From team résumés to tournament probabilities</h2>
+        <p>The national field changes with every game. A team near the selection cutoff can win its remaining games and still depend on results elsewhere. I fit selection and seeding models by historical season and give recent seasons more weight. Generalized additive models capture nonlinear relationships between team résumés and committee decisions. A fixed ridge penalty stabilizes the models for teams near the cutoff.</p>
+        <p>Team ratings and home-court advantage inform the simulated game results. Each Monte Carlo season updates team résumés, awards automatic bids, uses the selection model to fill the remaining places, and plays out the seeded national bracket. The share of simulations with a given result estimates its probability. The interactive dashboard lets readers compare these probabilities with a bracket from one representative season.</p>
+        <details class="case-disclosure">
+          <summary>See the projected bracket with synthetic teams</summary>
+          <figure class="case-figure">
+            <img src="../assets/images/806ology/A2_projected_bracket_synthetic.webp" width="3200" height="3176" loading="lazy" decoding="async" alt="A synthetic 76-team bracket with four regions, labels for automatic qualifiers and Opening Round games, and a red banner stating that it is not a forecast.">
+            <figcaption>One representative simulated season using synthetic development data. <a href="../assets/images/806ology/A2_projected_bracket_synthetic.webp">Open the full-size bracket</a>.</figcaption>
+          </figure>
+        </details>
       </section>
 
       <section class="detail-section">
-        <h2>Conference tournaments and automatic bids</h2>
-        <p>I built and validated a simulation engine for all 32 Division I conference tournaments. It handles conference-specific seeding procedures, recursive tiebreakers, asymmetric brackets, home-court advantages, and postseason eligibility restrictions. The simulator tracks conference titles, automatic bids, and at-large selections as separate outcomes.</p>
-        <p>The integrated engine completed 10,000 simulated seasons in offline validation. Every simulated season met the tournament’s field-size, eligibility, and bracket requirements.</p>
+        <h2>How bracket design changes the odds</h2>
+        <p>The Sun Belt’s 14-team bracket gives higher seeds byes. On a neutral court with equally strong teams, each game is a coin flip. Seed 1 needs two wins and has a title probability of (½)<sup>2</sup> = ¼. Seed 14 needs seven wins and has a probability of (½)<sup>7</sup> = 1/128. Dividing the two gives an exact <strong>32-to-1 ratio</strong> from the bracket structure alone.</p>
+        <p>I verified the formula by enumerating all 2<sup>13</sup> = <strong>8,192</strong> possible outcomes of the 13 games. A separate run of <strong>200,000</strong> Monte Carlo tournaments came within <strong>1.41 standard errors</strong> of the exact probability for every seed.</p>
+        <figure class="case-figure">
+          <img src="../assets/images/806ology/C_sunbelt_seeding_advantage.svg" width="1200" height="900" loading="lazy" decoding="async" alt="Sun Belt title probabilities for equally strong teams. Seeds 1 and 2 win 25% of the time and seeds 11 through 14 win about 0.78%. The simulated estimates track the exact probabilities across all 14 seeds.">
+          <figcaption>Closed-form probabilities, exact enumeration, and simulation agree under the equal-strength assumption. <a href="../assets/images/806ology/C_sunbelt_seeding_advantage.svg">Open the title-probability chart</a>.</figcaption>
+        </figure>
+      </section>
+
+      <section class="detail-section" id="bid-uncertainty">
+        <h2>How a conference upset can change the national field</h2>
+        <p>Each conference sends one automatic qualifier. The committee awards the remaining places at large. When a team unlikely to qualify at large wins its conference tournament and the favorite still qualifies at large, the conference gets two teams in. The upset winner is a <em>bid thief</em> because one fewer place is available to another team near the cutoff.</p>
+        <p>In a controlled offline comparison, I held the inputs, selection model, and random seed fixed and changed how the model assigned automatic bids. Expected bid thieves rose from <strong>0.60 to 1.73 per season</strong>, about 2.9 times the deterministic estimate. A conference favorite’s automatic-bid probability went from 100% under the deterministic rule to a <strong>median of 39%</strong> across conferences under the integrated model. These results measure the effect of changing the automatic-bid rule. Testing historical predictive accuracy would require a separate backtest.</p>
+        <figure class="case-figure">
+          <img src="../assets/images/806ology/B_bid_thief_comparison.svg" width="1200" height="1000" loading="lazy" decoding="async" alt="Controlled offline research comparison. Expected bid thieves increase from 0.60 to 1.73 per season. Conference favorites’ automatic-bid probability falls from 100% to a median of 39%.">
+          <figcaption>In a controlled comparison on the same data, model and random seed, simulating all 32 conference tournaments raises expected bid thieves from 0.60 to 1.73 a season. <a href="../assets/images/806ology/B_bid_thief_comparison.svg">Open the bid-thief comparison</a>.</figcaption>
+        </figure>
+        <p>A team’s probability of qualifying is the sum of its automatic and at-large probabilities, since those routes are mutually exclusive. A strong résumé can offset lost certainty of an automatic bid. A team near the cutoff has less room to absorb the change.</p>
+        <figure class="case-figure">
+          <img src="../assets/images/806ology/D_team_uncertainty_synthetic.svg" width="1200" height="1000" loading="lazy" decoding="async" alt="Synthetic example showing automatic and at-large qualification chances for four fictional teams. When conference tournaments are simulated, a favorite with a strong résumé still qualifies while a favorite near the cutoff loses much of its certainty.">
+          <figcaption>Synthetic example. Stacked bars separate the two routes into the field under the deployed rule and the offline research model. <a href="../assets/images/806ology/D_team_uncertainty_synthetic.svg">Open the team uncertainty chart</a>.</figcaption>
+        </figure>
       </section>
 
       <section class="detail-section">
-        <h2>How conference upsets affect the bubble</h2>
-        <p>In a controlled comparison, the expected number of bid thieves rose from <strong>0.60 to 1.73 per season</strong> when I switched from fixed automatic-bid assignments to simulated conference tournaments. A bid thief earns an automatic berth that it was unlikely to receive at large, which can leave one fewer spot for a bubble team in another conference.</p>
-        <p>I also ran sensitivity analyses to measure how uncertain conference rules and scoring-margin assumptions changed forecast probabilities.</p>
+        <h2>From incoming scores to a reproducible forecast</h2>
+        <p>The pipeline refreshes team metrics daily and polls for completed games every 30 minutes during active game windows. It reconciles team identifiers across sources, checks schemas and score ranges, and flags anomalies and duplicate games. Each run records an immutable input snapshot and the model and simulation settings used to produce the forecast.</p>
+        <p>Publication switches a single pointer to the verified version once the forecast passes its data, probability, field, and resource checks. If a check fails or needs review, the site keeps serving the last verified run. Timestamped archives, incremental backups, and tested restores preserve the forecast history.</p>
+        <figure class="case-figure">
+          <img src="../assets/images/806ology/E_data_architecture.svg" width="1400" height="1090" loading="lazy" decoding="async" alt="Eight stages from public data collection to the interactive website, with gates at validation and publication. A failed check keeps the last verified forecast, and published versions go to a historical archive with incremental backups.">
+          <figcaption>Validation gates protect both ingestion and publication. <a href="../assets/images/806ology/E_data_architecture.svg">Open the data pipeline diagram</a>.</figcaption>
+        </figure>
       </section>
 
       <section class="detail-section">
-        <h2>Automated data engineering</h2>
-        <p>I built a pipeline that combines team ratings, résumé metrics, schedules, and completed game results from multiple public sources. Team metrics refresh daily, and the pipeline checks for completed games every 30 minutes during active game windows. Material changes trigger a new forecast.</p>
-        <p>The pipeline reconciles team identifiers across sources, validates data, checks for anomalies and duplicate games, and limits source requests. When a snapshot fails validation, the site continues to serve the last valid forecast. Versioned data snapshots, forecast archives, and saved simulation configurations let me reproduce and audit earlier forecasts.</p>
+        <h2>Cutting peak memory by 53%</h2>
+        <p>The original integrated forecast exceeded the cloud service’s 1 GB memory budget. I changed résumé calculations to process 250 seasons at a time and stored bracket results as 8-bit integers instead of 64-bit integers. Peak working set fell from <strong>1,187 to 554 MiB</strong>. A separate comparison of 1,000 simulated seasons found bit-for-bit identical outputs, checked array by array.</p>
+        <p>The 10,000-season benchmark ran on Windows 11 with an Intel Core i7-11800H, two pinned cores, and one BLAS thread. A separate Linux run under production worker limits used a synthetic 365-team workload and peaked at <strong>669 MiB resident memory</strong>.</p>
+        <figure class="case-figure">
+          <img src="../assets/images/806ology/F_memory_optimization.svg" width="1200" height="820" loading="lazy" decoding="async" alt="Peak memory in the Windows benchmark was 1,187 MiB for the initial integrated forecast, 554 MiB after optimization, and 370 MiB for the deployed model in the same harness.">
+          <figcaption>Measured Windows peak working set for 10,000 seasons, with the benchmark settings shown in the figure. <a href="../assets/images/806ology/F_memory_optimization.svg">Open the memory benchmark chart</a>.</figcaption>
+        </figure>
+      </section>
+
+      <section class="detail-section" id="simulation-validation">
+        <h2>What each simulation must satisfy</h2>
+        <p>Each integrated season rebuilds the field using <strong>32 eligible automatic qualifiers</strong> and <strong>44 at-large selections</strong>. The checks require 76 distinct teams, one eligible automatic qualifier per conference, every overall seed used once, and 12 Opening Round games. They also verify that each conference’s title probabilities sum to one.</p>
+        <p>All <strong>10,000 offline simulated seasons</strong> produced valid fields with zero ineligible selections. Separate bracket-placement checks flagged rule conflicts in two brackets. The project recorded <strong>1,083 passing Python tests</strong> and <strong>139 passing frontend tests</strong>, covering probability calculations, conference rules, reproducibility, and the web interface.</p>
+        <figure class="case-figure">
+          <img src="../assets/images/806ology/G_statistical_validation.svg" width="1200" height="960" loading="lazy" decoding="async" alt="Validation summary for the offline integrated engine. Across 10,000 simulated fields, 32 automatic qualifiers and 44 at-large teams filled each 76-team field. The run had zero invalid fields and zero ineligible selections. The figure also reports 1,083 passing Python tests.">
+          <figcaption>Across 10,000 simulated seasons, every 76-team field passed every structural check: zero ineligible selections, zero invalid fields. This was an offline research run. <a href="../assets/images/806ology/G_statistical_validation.svg">Open the statistical validation summary</a>.</figcaption>
+        </figure>
       </section>
 
       <section class="detail-section">
-        <h2>Statistical validation and software testing</h2>
-        <p>I wrote more than 1,000 automated Python tests covering statistical calculations, conference rules, reproducibility, eligibility, bracket construction, and data integrity. I also verified application behavior through frontend and browser checks.</p>
-        <p>The integrated engine’s tests check for one eligible automatic qualifier per conference, the correct field size and at-large allocation, no duplicate or ineligible teams, and valid paths through the bracket. They also check that automatic and at-large selections are mutually exclusive and that championship probabilities sum to 100%.</p>
-      </section>
-
-      <section class="detail-section">
-        <h2>Computational efficiency</h2>
-        <p>During development of the integrated simulator, I reduced peak memory use from 1,187 MiB to 554 MiB, a <strong>53% reduction</strong>, while preserving identical simulation results. I also implemented content-addressed incremental backups to avoid storing duplicate data, retain forecast history, and verify that archives could be restored.</p>
-      </section>
-
-      <section class="detail-section">
-        <h2>Interactive analytics platform</h2>
-        <p>I built a responsive web app with a projected NCAA Tournament bracket, current selection and bubble views, and team profiles with interactive qualification and advancement charts. The interface explains how to read a representative bracket alongside each team’s probabilities across all simulations. It also includes a methodology guide and glossary.</p>
-      </section>
-
-      <section class="detail-section">
-        <h2>Deployment and reliability</h2>
-        <p>I set up an authenticated, invitation-only beta on Railway with automated deployment through GitHub Actions. I added atomic forecast publication, automated backups, resource limits, credential protection, deployment checks, and rollback support.</p>
-        <p>The integrated conference tournament model completed offline statistical validation and is undergoing production performance verification before activation.</p>
-      </section>
-
-      <section class="detail-section">
-        <h2>Technologies</h2>
-        <p>Python · NumPy · pandas · Generalized additive models · Monte Carlo simulation · JavaScript · HTML/CSS · Git · GitHub Actions · Railway · Automated testing</p>
+        <h2>Deployed beta and offline research</h2>
+        <p>The authenticated beta assigns each conference’s automatic bid to its highest-ranked eligible team in the current KenPom rankings. The offline engine simulates all 32 conference tournaments using their own seeding, byes, tiebreakers, and eligibility rules. It has completed offline validation and a constrained Linux benchmark. Persistent storage for confirmed automatic bids is implemented. Activating the integrated engine in production remains future work.</p>
+        <p class="case-source">Benchmark and validation figures are from the 806ology project reports, December 2026.</p>
       </section>
     </div>
   </main>

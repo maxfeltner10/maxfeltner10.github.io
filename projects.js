@@ -3,9 +3,9 @@ const projects = [
   {
     id: "806ology",
     title: "806ology",
-    category: "College Basketball Forecasting",
-    description: "I built an in-season forecasting platform for 365 Division I basketball programs. It uses 10,000 simulated seasons per forecast to estimate NCAA Tournament selection, seeding, and advancement probabilities.",
-    technologies: ["Python","Generalized additive models","Monte Carlo"],
+    category: "Statistical Modeling & Data Engineering",
+    description: "The invitation-only beta uses 10,000 simulated seasons to forecast NCAA tournament selection, seeding, and advancement for 365 Division I teams. An offline research engine simulates all 32 conference tournaments.",
+    technologies: ["Python","Generalized additive models","Monte Carlo simulation"],
     featured: true,
     pagePath: "projects/806ology.html"
   },
