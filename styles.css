@@ -8,39 +8,42 @@
 .intro-description{margin:14px 0 0}
 @media(max-width:700px){.intro{padding:32px 0}.intro h1{margin:8px 0 14px}.intro-description{margin-top:12px}}
 /* Homepage density and hierarchy. Detail pages retain their existing styles. */
-.homepage .site-header{padding-block:18px}
-.homepage .intro{max-width:880px;padding:30px 0 36px}
+.homepage .site-header{padding-block:12px}
+.homepage .intro{max-width:880px;padding:18px 0 20px}
 .homepage .intro h1{font-size:clamp(1.85rem,3vw,2.35rem);margin:0 0 5px;line-height:1.15}
-.homepage .professional-title{font-size:17px;font-weight:500;color:var(--accent);margin:0 0 12px}
+.homepage .professional-title{font-size:17px;font-weight:500;color:var(--accent);margin:0}
 .homepage .intro-description{max-width:850px;font-size:15px;line-height:1.65;margin:0}
-.homepage .section-heading{padding-bottom:14px;gap:18px}
+.homepage .section-heading{padding-bottom:9px;gap:12px}
 .homepage .section-heading h2{font-size:1.4rem;flex-shrink:0}
-.homepage .project-row{padding:22px 0}
-.homepage .project-row h3{font-size:1.45rem;font-weight:650;margin:5px 0 10px}
-.homepage .project-row p.description{font-size:14px;line-height:1.6;max-width:none;margin-bottom:12px}
+.homepage .project-row{padding-block:15px}
+.homepage .project-row h3{font-size:1.45rem;font-weight:650;margin:4px 0 6px}
+.homepage .project-row p.description{font-size:14px;line-height:1.6;max-width:none;margin-bottom:8px}
 .homepage .project-category{font-size:10px}
 .homepage .project-bottom{gap:16px}
 .homepage .technologies{font-size:12px}
 .homepage .project-bottom a{font-size:13px}
 .homepage .project-links{display:flex;flex-wrap:wrap;column-gap:16px}
-.homepage .projects-section{margin-bottom:36px}
+.homepage .projects-section{margin-bottom:26px}
 .homepage .about-section{padding:8px 0 28px;gap:32px}
 .homepage .about-section p{font-size:14px}
 .homepage .contact-section{padding:28px 0}
 @media(max-width:700px){
-  .homepage .site-header{gap:12px;padding-block:16px}
-  .homepage .intro{padding:24px 0 32px}
+  .homepage .site-header{gap:5px;padding-block:10px}
+  .homepage .site-header nav{gap:4px 12px}
+  .homepage .intro{padding:14px 0 18px}
   .homepage .professional-title{font-size:16px}
   .homepage .intro-description{font-size:14px}
-  .homepage .project-row{padding:20px 0}
+  .homepage .section-heading{display:flex;flex-wrap:wrap;gap:5px 12px}
+  .homepage .project-row{padding-block:13px}
   .homepage .project-row h3{font-size:1.3rem}
-  .homepage .project-bottom a{margin-top:10px}
+  .homepage .project-bottom{display:flex;flex-wrap:wrap;gap:4px 12px}
+  .homepage .project-bottom a{margin-top:0;line-height:1.85}
   .homepage .about-section{gap:18px}
 }
 .site-header nav [aria-current="page"]{color:var(--accent);text-decoration:underline}
 .education-school{font-size:1.1rem;letter-spacing:0;margin:0 0 8px}
 .education-school span{font-size:14px;font-weight:400;color:var(--muted);margin-left:8px}
-.gmat-score{margin-top:14px;color:var(--muted);font-size:14px}
+.gmat-score{margin-top:6px;color:var(--muted);font-size:14px}
 .gmat-score summary{width:fit-content;cursor:pointer;color:var(--accent)}
 .gmat-score summary strong{margin-inline:4px;font-size:1.4rem;font-weight:700}
 .gmat-score summary span{color:var(--muted)}
@@ -64,7 +67,6 @@
   .detail-section .golf-result .golf-figure{margin:0;padding:0;border:0}
 }
 @media(max-width:700px){
-  .homepage .site-header nav{gap:8px 18px}
   .detail-section th,.detail-section td{padding:10px 5px}
   .evidence-table{table-layout:fixed}
   .evidence-table th:first-child{width:42px}
