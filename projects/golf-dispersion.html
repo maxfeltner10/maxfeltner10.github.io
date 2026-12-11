@@ -35,6 +35,13 @@
           <figcaption>The tracing tool shows Hole 8’s edit handles, tee and green marks, and two-point scale measurement.</figcaption>
         </figure>
         <p>On Hole 2, I used a <strong>442-yard</strong> straight-line reference to convert image pixels to yards. The scorecard lists <strong>462 yards</strong> along the playing route. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/docs/model_technical_explanation.md#10-hole-geometry">Geometry methods</a></p>
+        <details class="warren-figure-details">
+          <summary>See Hole 2’s traced geometry</summary>
+          <figure class="warren-figure">
+            <a href="../assets/figures/warren/warren-hand-trace-to-aim.png"><img src="../assets/figures/warren/warren-hand-trace-to-aim.png" width="1750" height="1365" loading="lazy" decoding="async" alt="Traced map of Hole 2 with boundaries for the fairway, bunkers, trees, and green. Two aim lines run from the tee to the same planned distance."></a>
+            <figcaption>The simulator uses these boundaries to classify where shots finish. <a href="#hole-2-strategy">See the simulated landings</a></figcaption>
+          </figure>
+        </details>
         <p>In a separate OpenStreetMap cross-check, I aligned the Hole 8 tracing using six bunkers and one green. I held the tee out of the alignment, and the traced tee landed <strong>1.5 yards</strong> from the mapped tee centroid. Across 13 comparable holes, the median absolute scale difference was <strong>0.65%</strong>. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/data/reports/warren_scale_registration.md">Registration report</a></p>
         <details class="warren-figure-details">
           <summary>See the Hole 8 alignment and tee check</summary>
@@ -74,28 +81,39 @@
         <p>For Warren, I applied an assumed <strong>1.05 multiplier</strong> to future strokes from the PGA TOUR benchmark. Out of bounds adds the stroke-and-distance penalty and assumes the golfer re-tees with the same aim, so the calculation accounts for repeated misses. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/docs/v2_valuation.md">Valuation rules</a></p>
       </section>
 
-      <section class="detail-section">
+      <section class="detail-section" id="hole-2-strategy">
         <h2>What the model changed on Hole 2</h2>
         <p>At the same planned resting distance of 301.5 yards, the model moved the aim about 12 yards right of the traced centerline. It gave up some fairways to reduce the costlier miss into the trees. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/data/reports/warren_v1_course_audit.json">Warren simulation audit</a></p>
         <figure class="warren-figure">
-          <a href="../assets/figures/warren/warren-hand-trace-to-aim.png"><img src="../assets/figures/warren/warren-hand-trace-to-aim.png" width="1750" height="1365" loading="lazy" decoding="async" alt="Map of the traced Hole 2 geometry. The dashed reference aim and solid lower-strokes aim reach the same planned distance. The solid aim points farther right from the tee."></a>
-          <figcaption>Across 20,000 simulated shots per aim, finishes in the left-side trees fell from 10.5% to 4.3%. The table includes tree finishes on either side.</figcaption>
+          <a href="../assets/figures/warren/warren-hole-2-simulated-landings.png"><img src="../assets/figures/warren/warren-hole-2-simulated-landings.png" width="1565" height="1080" loading="lazy" decoding="async" alt="The same Hole 2 landing area for both aims. Red dots mark finishes in the left trees, and the right-hand panel shows fewer of them as the shot pattern shifts right."></a>
+          <figcaption>Both aims replay the same 20,000 simulated draws. The rightward aim cuts finishes in the left trees from <strong>2,104 to 859</strong> (10.5% to 4.3%).</figcaption>
         </figure>
         <table>
           <caption>Simulated results by aim on Hole 2</caption>
           <thead><tr><th scope="col">Outcome</th><th scope="col">Centerline aim</th><th scope="col">Lower-strokes aim</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Fairways</th><td>57.3%</td><td>48.6%</td></tr>
-            <tr><th scope="row">All tree finishes</th><td>10.9%</td><td>4.8%</td></tr>
+            <tr><th scope="row">Fairway</th><td>57.3%</td><td>48.6%</td></tr>
+            <tr><th scope="row">Rough</th><td>30.9%</td><td>46.2%</td></tr>
+            <tr><th scope="row">Left trees</th><td>10.5%</td><td>4.3%</td></tr>
+            <tr><th scope="row">Right trees</th><td>0.4%</td><td>0.5%</td></tr>
+            <tr><th scope="row">Out of bounds</th><td>0.5%</td><td>0.1%</td></tr>
+            <tr><th scope="row">Bunker or off-map</th><td>0.4%</td><td>0.3%</td></tr>
             <tr><th scope="row">Expected strokes</th><td>4.280</td><td>4.246</td></tr>
           </tbody>
         </table>
+        <p>Tree finishes across both sides fell from 10.9% to 4.8%. Expected strokes include the tee shot.</p>
         <details class="warren-figure-details">
-          <summary>See both shot patterns on the aerial</summary>
-          <figure class="warren-figure">
-            <a href="../assets/figures/warren-hole-2-aim-overlay.webp"><img src="../assets/figures/warren-hole-2-aim-overlay.webp" width="900" height="780" loading="lazy" decoding="async" alt="Aerial of the Hole 2 landing area. The centerline target is left of the lower-strokes target, and the simulated pattern shifts right, away from the trees on the left."></a>
-            <figcaption>The dots mark the two aim points at the same planned resting distance. Each outline contains about 80% of simulated finishes. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/coursepictures/warrengc/warrengc2.png">CollegeSG aerial</a></figcaption>
-          </figure>
+          <summary>Compare the full aerial and traced overlay</summary>
+          <div class="warren-figure-pair">
+            <figure class="warren-figure">
+              <a href="../assets/figures/warren/warren-hole-2-full-aerial-all-outcomes.png"><img src="../assets/figures/warren/warren-hole-2-full-aerial-all-outcomes.png" width="1475" height="1260" loading="lazy" decoding="async" alt="Full Hole 2 aerial with two aim lines running from the tee to the landing area and the same simulated outcomes listed in the table above."></a>
+              <figcaption>The full aerial shows both aims in context from tee to green.</figcaption>
+            </figure>
+            <figure class="warren-figure">
+              <a href="../assets/figures/warren/warren-hole-2-hybrid-all-outcomes.png"><img src="../assets/figures/warren/warren-hole-2-hybrid-all-outcomes.png" width="1475" height="1260" loading="lazy" decoding="async" alt="The same aerial and two aim lines with the hand-traced centerline and boundaries shaded for the fairway, trees, bunkers, green, and out-of-bounds area."></a>
+              <figcaption>The traced overlay shows which boundaries the model uses to classify the landings.</figcaption>
+            </figure>
+          </div>
         </details>
       </section>
 

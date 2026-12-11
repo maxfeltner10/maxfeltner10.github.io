@@ -203,6 +203,12 @@
   display: block;
 }
 
+.warren-figure-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+}
+
 .warren-figure-details summary {
   width: fit-content;
   cursor: pointer;
@@ -216,8 +222,13 @@
   outline-offset: 5px;
 }
 
+.warren-figure-details + p {
+  margin-top: 18px;
+}
+
 @media (max-width: 700px) {
-  .warren-project-row {
+  .warren-project-row,
+  .warren-figure-pair {
     grid-template-columns: minmax(0, 1fr);
   }
 
