@@ -31,7 +31,7 @@ const projects = [
     id: "cfp-forecast-lab",
     title: "CFP Forecast Lab",
     category: "Forecasting & Scenario Analysis",
-    description: "I built a simulator that shows how a different conference champion can change the playoff field. It holds the random draws for other games fixed and uses a neural model trained on committee rankings.",
+    description: "I built a College Football Playoff forecasting app with an interactive neural network, conference championship scenarios, and Monte Carlo playoff odds.",
     technologies: ["Python","PyTorch","Monte Carlo"],
     featured: true,
     pagePath: "projects/cfp-forecast-lab.html"
