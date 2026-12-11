@@ -38,11 +38,11 @@
   .homepage .about-section{gap:18px}
 }
 .site-header nav [aria-current="page"]{color:var(--accent);text-decoration:underline}
-.education-examples{margin:14px 0;padding-left:20px}
-.education-examples li{margin-bottom:6px}
 .education-school{font-size:1.1rem;letter-spacing:0;margin:0 0 8px}
 .education-school span{font-size:14px;font-weight:400;color:var(--muted);margin-left:8px}
-.education-examples{color:var(--muted);font-size:14px}
+.education-gmat{margin-top:14px;color:var(--muted);font-size:14px}
+.education-gmat summary{width:fit-content;cursor:pointer;color:var(--accent)}
+.education-gmat ul{margin:6px 0 0;padding-left:20px}
 .detail-section caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:8px}
 .detail-section table{margin:18px 0}
 .detail-section th,.detail-section td{vertical-align:top;overflow-wrap:break-word}
@@ -172,24 +172,6 @@
   }
 }
 
-.warren-project-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 26%);
-  align-items: center;
-  gap: 8px 28px;
-}
-
-.warren-project-row .project-bottom {
-  grid-column: 1 / -1;
-}
-
-.warren-project-thumbnail {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-}
-
 .warren-figure img {
   width: 100%;
   border: 1px solid var(--rule);
@@ -224,12 +206,7 @@
 }
 
 @media (max-width: 700px) {
-  .warren-project-row,
   .warren-figure-pair {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .warren-project-thumbnail {
-    max-width: 360px;
   }
 }
