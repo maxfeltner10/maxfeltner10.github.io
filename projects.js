@@ -22,7 +22,7 @@ const projects = [
     id: "golf-dispersion",
     title: "College Golf Intelligence",
     category: "Golf Analytics",
-    description: "I built a dashboard to help coaches plan practice rounds at Warren Golf Course. It compares scoring on all 18 holes using 504 player-rounds and 9,072 hole scores.",
+    description: "I hand-traced and measured all 18 holes at Warren Golf Course, built a tee-shot strategy simulator from professional shot data and published scoring benchmarks, and turned two years of college tournament scores into a scouting dashboard.",
     technologies: ["JavaScript","Scoring distributions","Simulation"],
     featured: true,
     pagePath: "projects/golf-dispersion.html"
