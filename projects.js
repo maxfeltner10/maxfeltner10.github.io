@@ -4,7 +4,7 @@ const projects = [
     id: "806ology",
     title: "806ology",
     category: "Statistical Modeling & Data Engineering",
-    description: "The invitation-only beta uses 10,000 simulated seasons to forecast NCAA tournament selection, seeding, and advancement for 365 Division I teams. An offline research engine simulates all 32 conference tournaments.",
+    description: "I forecast NCAA tournament selection, seeding, and advancement for 365 Division I teams across 10,000 simulated seasons. I use a separate offline model to study how conference tournament upsets change the field.",
     technologies: ["Python","Generalized additive models","Monte Carlo simulation"],
     featured: true,
     pagePath: "projects/806ology.html"

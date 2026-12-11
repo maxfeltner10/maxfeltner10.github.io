@@ -266,6 +266,19 @@
   font-weight: 600;
 }
 
+.project-806ology .case-status a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.project-806ology .case-status a:hover {
+  text-decoration: underline;
+}
+
 .project-806ology .detail-layout {
   padding-top: 0;
 }
@@ -295,7 +308,8 @@
   margin: 16px 0 0;
 }
 
-.project-806ology .case-figure + p {
+.project-806ology .case-figure + p,
+.project-806ology .case-figure + .case-disclosure {
   margin-top: 16px;
 }
 

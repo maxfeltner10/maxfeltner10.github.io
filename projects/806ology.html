@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>806ology | Max Feltner</title>
-  <meta name="description" content="How 806ology forecasts NCAA tournament outcomes for 365 teams and uses an offline research engine to study uncertainty across 32 conference tournaments.">
+  <meta name="description" content="How 806ology turns basketball matchup probabilities into forecasts for the men’s NCAA tournament, with a live Kentucky example and offline Ivy League research.">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body class="project-806ology">
@@ -23,8 +23,8 @@
       <a class="back-link" href="../index.html#projects">All projects</a>
       <p class="eyebrow">College Basketball Forecasting</p>
       <h1>806ology</h1>
-      <p class="detail-summary">After my Butler team placed fourth in the undergraduate division of the <a href="ncaa-model.html">2026 NCAA Men’s Final Four Analytics Challenge</a>, I independently built 806ology to forecast which teams make the tournament, where they’re seeded, and how far they advance.</p>
-      <p class="case-status">Live invitation-only beta. Demonstration access available on request.</p>
+      <p class="detail-summary">I built 806ology to follow the race for the men’s NCAA tournament as games are played. I simulate the rest of the season, rebuild each team’s résumé, and estimate whom the committee would select and seed. The project grew out of my Butler team’s fourth-place undergraduate finish in the <a href="ncaa-model.html">2026 NCAA Men’s Final Four Analytics Challenge</a>.</p>
+      <p class="case-status"><a href="https://806ology-backend-production.up.railway.app/">View Live Application</a></p>
     </header>
     <div class="detail-layout">
       <div class="metrics">
@@ -33,82 +33,67 @@
         <div class="metric"><strong>32</strong><span>Conference tournament engines in offline research</span></div>
       </div>
       <figure class="case-figure">
-        <img src="../assets/images/806ology/A_hero_forecast_home_synthetic.webp" width="2720" height="2016" decoding="async" alt="806ology forecast dashboard with a red synthetic-data banner above projected top seeds, teams near the selection cutoff, and championship chances. All team names and results are invented.">
-        <figcaption>The forecast homepage with synthetic development data. Dates, team names, and probabilities are part of the test fixture. <a href="../assets/images/806ology/A_hero_forecast_home_synthetic.webp">Open the full-size dashboard</a>.</figcaption>
+        <img src="../assets/images/806ology/01_live_forecast_home.png" width="2880" height="2000" decoding="async" alt="December 11 live forecast homepage showing Houston, Illinois, Texas, and Florida as the projected No. 1 seeds, with bubble and title chances below.">
+        <figcaption>The December 11, 2026 forecast uses ratings from December 10 and results through December 10 plus one completed game on December 11. The live site refreshes as new results come in. <a href="../assets/images/806ology/01_live_forecast_home.png">Open the full-size homepage</a>.</figcaption>
       </figure>
 
       <section class="detail-section">
-        <h2>From team résumés to tournament probabilities</h2>
-        <p>The national field changes with every game. A team near the selection cutoff can win its remaining games and still depend on results elsewhere. I fit selection and seeding models by historical season and give recent seasons more weight. Generalized additive models capture nonlinear relationships between team résumés and committee decisions. A fixed ridge penalty stabilizes the models for teams near the cutoff.</p>
-        <p>Team ratings and home-court advantage inform the simulated game results. Each Monte Carlo season updates team résumés, awards automatic bids, uses the selection model to fill the remaining places, and plays out the seeded national bracket. The share of simulations with a given result estimates its probability. The interactive dashboard lets readers compare these probabilities with a bracket from one representative season.</p>
+        <h2>From matchup odds to the tournament field</h2>
+        <p><strong>Predicting games.</strong> I start with Barthag, a team’s estimated chance of beating an average Division I team on a neutral court. For teams A and B with ratings <var>b</var><sub>A</sub> and <var>b</var><sub>B</sub>, the neutral-court Log5 probability is <var>b</var><sub>A</sub>(1 − <var>b</var><sub>B</sub>) / [<var>b</var><sub>A</sub>(1 − <var>b</var><sub>B</sub>) + <var>b</var><sub>B</sub>(1 − <var>b</var><sub>A</sub>)]. My current home-court adjustment adds 0.45 to the home team’s log-odds, so an evenly matched home team wins about 61% of the time. NCAA tournament games use neutral-court probabilities.</p>
+        <p><strong>Simulating seasons.</strong> I keep completed results and team-strength ratings fixed and sample the remaining games 10,000 times. After each run I rebuild each team’s résumé, including its record, results against different tiers of opponents, and estimates of résumé strength.</p>
+        <p><strong>Predicting committee decisions.</strong> The first stage estimates whether a team ranks among the top 24. The second, fit on teams without automatic bids, estimates the at-large chance for teams outside that top group. I combine the two generalized additive model scores and give more weight to recent committee decisions. The 44 highest-scoring eligible teams without automatic bids fill the at-large places. A separate seeding model uses team ratings and résumé measures to order all 76 teams. I place them in the bracket and simulate the tournament.</p>
         <details class="case-disclosure">
-          <summary>See the projected bracket with synthetic teams</summary>
+          <summary>See the December 11 projected bracket</summary>
           <figure class="case-figure">
-            <img src="../assets/images/806ology/A2_projected_bracket_synthetic.webp" width="3200" height="3176" loading="lazy" decoding="async" alt="A synthetic 76-team bracket with four regions, labels for automatic qualifiers and Opening Round games, and a red banner stating that it is not a forecast.">
-            <figcaption>One representative simulated season using synthetic development data. <a href="../assets/images/806ology/A2_projected_bracket_synthetic.webp">Open the full-size bracket</a>.</figcaption>
+            <img src="../assets/images/806ology/02_live_projected_bracket.png" width="2880" height="2000" loading="lazy" decoding="async" alt="The projected NCAA bracket shows seeded matchups in a representative simulated season, with automatic qualifiers and Opening Round teams marked.">
+            <figcaption>The projected bracket shows one representative season. The forecast probabilities use all 10,000. <a href="../assets/images/806ology/02_live_projected_bracket.png">Open the full-size bracket screenshot</a>.</figcaption>
           </figure>
         </details>
       </section>
 
       <section class="detail-section">
-        <h2>How bracket design changes the odds</h2>
-        <p>The Sun Belt’s 14-team bracket gives higher seeds byes. On a neutral court with equally strong teams, each game is a coin flip. Seed 1 needs two wins and has a title probability of (½)<sup>2</sup> = ¼. Seed 14 needs seven wins and has a probability of (½)<sup>7</sup> = 1/128. Dividing the two gives an exact <strong>32-to-1 ratio</strong> from the bracket structure alone.</p>
-        <p>I verified the formula by enumerating all 2<sup>13</sup> = <strong>8,192</strong> possible outcomes of the 13 games. A separate run of <strong>200,000</strong> Monte Carlo tournaments came within <strong>1.41 standard errors</strong> of the exact probability for every seed.</p>
+        <h2>Kentucky and Texas State near the cut line</h2>
+        <p>In the December 11 forecast, Kentucky was <strong>7–3</strong> and made the tournament in <strong>54.6%</strong> of simulations. Texas State was <strong>11–1</strong> with a <strong>43.1%</strong> chance to qualify. The team with the better record qualified less often in this forecast. The selection model evaluates a team’s résumé alongside its record.</p>
+        <p>Kentucky qualified in 5,459 of 10,000 seasons, all at large. Among the seasons in which it qualified, its most frequent seed was <strong>No. 10</strong>. Its average final record across all simulated seasons was <strong>16.8–15.2</strong>.</p>
         <figure class="case-figure">
-          <img src="../assets/images/806ology/C_sunbelt_seeding_advantage.svg" width="1200" height="900" loading="lazy" decoding="async" alt="Sun Belt title probabilities for equally strong teams. Seeds 1 and 2 win 25% of the time and seeds 11 through 14 win about 0.78%. The simulated estimates track the exact probabilities across all 14 seeds.">
-          <figcaption>Closed-form probabilities, exact enumeration, and simulation agree under the equal-strength assumption. <a href="../assets/images/806ology/C_sunbelt_seeding_advantage.svg">Open the title-probability chart</a>.</figcaption>
+          <img src="../assets/images/806ology/04_live_team_kentucky.png" width="2880" height="2000" loading="lazy" decoding="async" alt="Kentucky’s December 11 profile shows a 7–3 record, a 54.6% chance to qualify, an average final record of 16.8–15.2, and No. 10 as its most frequent seed.">
+          <figcaption>Kentucky’s live profile on December 11. <a href="../assets/images/806ology/04_live_team_kentucky.png">Open the full-size team profile</a>.</figcaption>
         </figure>
+        <details class="case-disclosure">
+          <summary>Compare both teams in the December 11 bubble table</summary>
+          <figure class="case-figure">
+            <img src="../assets/images/806ology/03_live_bubble_table.png" width="2880" height="2000" loading="lazy" decoding="async" alt="The December 11 bubble table shows Texas State at 11–1 with a 43.1% tournament chance and Kentucky at 7–3 with a 54.6% chance.">
+            <figcaption>The bubble table shows the current cut line alongside each team’s qualification probability across simulated seasons. <a href="../assets/images/806ology/03_live_bubble_table.png">Open the full-size bubble table</a>.</figcaption>
+          </figure>
+        </details>
       </section>
 
       <section class="detail-section" id="bid-uncertainty">
-        <h2>How a conference upset can change the national field</h2>
-        <p>Each conference sends one automatic qualifier. The committee awards the remaining places at large. When a team unlikely to qualify at large wins its conference tournament and the favorite still qualifies at large, the conference gets two teams in. The upset winner is a <em>bid thief</em> because one fewer place is available to another team near the cutoff.</p>
-        <p>In a controlled offline comparison, I held the inputs, selection model, and random seed fixed and changed how the model assigned automatic bids. Expected bid thieves rose from <strong>0.60 to 1.73 per season</strong>, about 2.9 times the deterministic estimate. A conference favorite’s automatic-bid probability went from 100% under the deterministic rule to a <strong>median of 39%</strong> across conferences under the integrated model. These results measure the effect of changing the automatic-bid rule. Testing historical predictive accuracy would require a separate backtest.</p>
+        <h2>What simulating the Ivy League tournament changes</h2>
+        <p>The live forecast uses the confirmed conference champion when available. Until then it assigns the automatic bid to the conference’s highest-ranked NCAA-eligible team in KenPom. I built a separate offline model that plays all 32 conference tournaments before awarding those bids.</p>
+        <p><strong>Offline research using data through December 8, 2026.</strong> Applying the live automatic-bid rule to that snapshot gives Columbia the Ivy League bid in every simulation. When I simulate the Ivy tournament, Columbia wins it in <strong>18.6%</strong> of runs and Penn wins it in <strong>34.8%</strong>. These are results from the December 8 research comparison, separate from the December 11 forecast.</p>
+        <p>Across all conferences, expected bid thieves rose from <strong>0.60 to 1.73 per simulated season</strong>. A bid thief is a conference champion that would have missed the at-large cut in a league that also gets an at-large team. Its automatic bid can push another team off the national cut line. The controlled comparison measures how that uncertainty changes the field. Historical prediction accuracy is a separate question.</p>
         <figure class="case-figure">
           <img src="../assets/images/806ology/B_bid_thief_comparison.svg" width="1200" height="1000" loading="lazy" decoding="async" alt="Controlled offline research comparison. Expected bid thieves increase from 0.60 to 1.73 per season. Conference favorites’ automatic-bid probability falls from 100% to a median of 39%.">
           <figcaption>In a controlled comparison on the same data, model and random seed, simulating all 32 conference tournaments raises expected bid thieves from 0.60 to 1.73 a season. <a href="../assets/images/806ology/B_bid_thief_comparison.svg">Open the bid-thief comparison</a>.</figcaption>
         </figure>
-        <p>A team’s probability of qualifying is the sum of its automatic and at-large probabilities, since those routes are mutually exclusive. A strong résumé can offset lost certainty of an automatic bid. A team near the cutoff has less room to absorb the change.</p>
-        <figure class="case-figure">
-          <img src="../assets/images/806ology/D_team_uncertainty_synthetic.svg" width="1200" height="1000" loading="lazy" decoding="async" alt="Synthetic example showing automatic and at-large qualification chances for four fictional teams. When conference tournaments are simulated, a favorite with a strong résumé still qualifies while a favorite near the cutoff loses much of its certainty.">
-          <figcaption>Synthetic example. Stacked bars separate the two routes into the field under the deployed rule and the offline research model. <a href="../assets/images/806ology/D_team_uncertainty_synthetic.svg">Open the team uncertainty chart</a>.</figcaption>
-        </figure>
       </section>
 
       <section class="detail-section">
-        <h2>From incoming scores to a reproducible forecast</h2>
-        <p>The pipeline refreshes team metrics daily and polls for completed games every 30 minutes during active game windows. It reconciles team identifiers across sources, checks schemas and score ranges, and flags anomalies and duplicate games. Each run records an immutable input snapshot and the model and simulation settings used to produce the forecast.</p>
-        <p>Publication switches a single pointer to the verified version once the forecast passes its data, probability, field, and resource checks. If a check fails or needs review, the site keeps serving the last verified run. Timestamped archives, incremental backups, and tested restores preserve the forecast history.</p>
-        <figure class="case-figure">
-          <img src="../assets/images/806ology/E_data_architecture.svg" width="1400" height="1090" loading="lazy" decoding="async" alt="Eight stages from public data collection to the interactive website, with gates at validation and publication. A failed check keeps the last verified forecast, and published versions go to a historical archive with incremental backups.">
-          <figcaption>Validation gates protect both ingestion and publication. <a href="../assets/images/806ology/E_data_architecture.svg">Open the data pipeline diagram</a>.</figcaption>
-        </figure>
+        <h2>How I validate the models</h2>
+        <p>Trained on 2022–25 and tested on 2026, the selection model picked <strong>35 of 37 at-large teams</strong> with a Brier score of 0.0048. In within-season cross-validation for 2026, adding wins above bubble reduced log loss from 0.1320 to 0.0785. The seeding model’s mean absolute error was <strong>1.57 overall seed positions</strong> when holding out a season and <strong>1.82</strong> when forecasting forward.</p>
+        <p>I checked the conference simulator against an equal-strength Sun Belt bracket with an exact answer. The byes made the top seed 32 times as likely to win as the lowest seed. I verified the result by enumerating all 8,192 outcomes and comparing it with 200,000 Monte Carlo tournaments.</p>
+        <p>The project has <strong>1,128 passing Python tests</strong>. Offline checks enforce 32 eligible automatic bids, 44 at-large bids, and 76 distinct teams per field. I keep those checks separate from the historical tests of selection and seeding accuracy.</p>
       </section>
 
       <section class="detail-section">
-        <h2>Cutting peak memory by 53%</h2>
-        <p>The original integrated forecast exceeded the cloud service’s 1 GB memory budget. I changed résumé calculations to process 250 seasons at a time and stored bracket results as 8-bit integers instead of 64-bit integers. Peak working set fell from <strong>1,187 to 554 MiB</strong>. A separate comparison of 1,000 simulated seasons found bit-for-bit identical outputs, checked array by array.</p>
-        <p>The 10,000-season benchmark ran on Windows 11 with an Intel Core i7-11800H, two pinned cores, and one BLAS thread. A separate Linux run under production worker limits used a synthetic 365-team workload and peaked at <strong>669 MiB resident memory</strong>.</p>
+        <h2>Keeping the forecasts current</h2>
+        <p>I refresh team data daily at 9 a.m. Eastern and check for final scores every 30 minutes on game days. Each forecast records its input snapshot and model settings. The site publishes a new version after validation and keeps serving the last verified forecast if a check fails.</p>
         <figure class="case-figure">
-          <img src="../assets/images/806ology/F_memory_optimization.svg" width="1200" height="820" loading="lazy" decoding="async" alt="Peak memory in the Windows benchmark was 1,187 MiB for the initial integrated forecast, 554 MiB after optimization, and 370 MiB for the deployed model in the same harness.">
-          <figcaption>Measured Windows peak working set for 10,000 seasons, with the benchmark settings shown in the figure. <a href="../assets/images/806ology/F_memory_optimization.svg">Open the memory benchmark chart</a>.</figcaption>
+          <img src="../assets/images/806ology/E_data_architecture.svg" width="1400" height="1090" loading="lazy" decoding="async" alt="Data pipeline from scheduled ingestion through validation, versioned snapshots, modeling, and publication, with a fallback to the last verified forecast.">
+          <figcaption>Versioned inputs and publication checks make it possible to reproduce a forecast and keep serving the last verified version. <a href="../assets/images/806ology/E_data_architecture.svg">Open the data pipeline diagram</a>.</figcaption>
         </figure>
-      </section>
-
-      <section class="detail-section" id="simulation-validation">
-        <h2>What each simulation must satisfy</h2>
-        <p>Each integrated season rebuilds the field using <strong>32 eligible automatic qualifiers</strong> and <strong>44 at-large selections</strong>. The checks require 76 distinct teams, one eligible automatic qualifier per conference, every overall seed used once, and 12 Opening Round games. They also verify that each conference’s title probabilities sum to one.</p>
-        <p>All <strong>10,000 offline simulated seasons</strong> produced valid fields with zero ineligible selections. Separate bracket-placement checks flagged rule conflicts in two brackets. The project recorded <strong>1,083 passing Python tests</strong> and <strong>139 passing frontend tests</strong>, covering probability calculations, conference rules, reproducibility, and the web interface.</p>
-        <figure class="case-figure">
-          <img src="../assets/images/806ology/G_statistical_validation.svg" width="1200" height="960" loading="lazy" decoding="async" alt="Validation summary for the offline integrated engine. Across 10,000 simulated fields, 32 automatic qualifiers and 44 at-large teams filled each 76-team field. The run had zero invalid fields and zero ineligible selections. The figure also reports 1,083 passing Python tests.">
-          <figcaption>Across 10,000 simulated seasons, every 76-team field passed every structural check: zero ineligible selections, zero invalid fields. This was an offline research run. <a href="../assets/images/806ology/G_statistical_validation.svg">Open the statistical validation summary</a>.</figcaption>
-        </figure>
-      </section>
-
-      <section class="detail-section">
-        <h2>Deployed beta and offline research</h2>
-        <p>The authenticated beta assigns each conference’s automatic bid to its highest-ranked eligible team in the current KenPom rankings. The offline engine simulates all 32 conference tournaments using their own seeding, byes, tiebreakers, and eligibility rules. It has completed offline validation and a constrained Linux benchmark. Persistent storage for confirmed automatic bids is implemented. Activating the integrated engine in production remains future work.</p>
-        <p class="case-source">Benchmark and validation figures are from the 806ology project reports, December 2026.</p>
+        <p>For the offline research engine, I processed résumés in batches and stored bracket results more compactly. Peak memory fell <strong>53%</strong>, from 1,187 to 554 MiB in the Windows benchmark. A 1,000-season comparison produced bit-for-bit identical outputs. <a href="../assets/images/806ology/F_memory_optimization.svg">See the memory benchmark</a>.</p>
       </section>
     </div>
   </main>
