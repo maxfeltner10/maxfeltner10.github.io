@@ -57,9 +57,9 @@ const projects = [
   {
     id: "butler-football",
     title: "Butler Football Analytics",
-    category: "Coaching Reports",
-    description: "I tracked and shared snap counts with coaches, built special-teams timing dashboards, and maintained a running practice-play log.",
-    technologies: ["Excel","Tableau","Live statistics"],
+    category: "Student Statistician",
+    description: "I logged plays at fall and spring practices, tracked live games, built special-teams timing dashboards, and analyzed Butler Football’s roster by home geography and academic program.",
+    technologies: ["Excel","Tableau","Python"],
     featured: false,
     pagePath: "projects/butler-football.html"
   },

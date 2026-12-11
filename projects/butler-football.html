@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Butler Football Analytics | Max Feltner</title>
-  <meta name="description" content="Snap counts, special-teams timing dashboards, and practice-play logging for Butler Football coaches.">
+  <meta name="description" content="My work as a Butler Football student statistician, including fall and spring practice tracking, live game stats, special-teams dashboards, and roster analysis.">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -21,15 +21,49 @@
   <main id="main" class="container" tabindex="-1">
     <header class="detail-header">
       <a class="back-link" href="../index.html#projects">All projects</a>
-      <p class="eyebrow">Coaching Reports</p>
+      <p class="eyebrow">Student Statistician</p>
       <h1>Butler Football Analytics</h1>
-      <p class="detail-summary">I worked as a student statistician for Butler Football.</p>
+      <p class="detail-summary">As part of Butler Football’s statistics team, I tracked practices and games, built reports for coaches, and analyzed the roster by where players came from and what they studied.</p>
     </header>
+    <div class="football-reports">
+      <section class="football-report">
+        <h2>Practice participation</h2>
+        <p>We used Excel to log individual plays at fall and spring practices. I tracked how many snaps each player took and shared those counts with coaches so they could review participation and assess workload.</p>
+      </section>
+
+      <section class="football-report">
+        <h2>Special-teams timing</h2>
+        <p>I helped track the stages of punts and field goals, including snap-to-hand and hand-to-kick times. I built Tableau dashboards so the special-teams coaches could review those timings.</p>
+      </section>
+
+      <section class="football-report">
+        <h2>Roster analysis</h2>
+        <p>I broke down the roster by home geography and academic program. I used Excel formulas to count players by major and by college within Butler. The roster workbook also tracked each player’s class year and position.</p>
+      </section>
+
+      <section class="football-report">
+        <h2>Live game tracking</h2>
+        <p>I helped track games live so the program had its own statistical record for postgame review. We logged standard game statistics alongside additional measures tracked by our team.</p>
+      </section>
+    </div>
     <div class="detail-layout">
       <section class="detail-section">
-        <h2>Practice and special-teams reports</h2>
-        <p>I tracked player snap counts and shared them with coaches in Excel. I kept a log of practice plays and built Tableau dashboards for special-teams timings, including the snap and hold on kicks.</p>
+        <h2>What we tracked at practice</h2>
+        <p>For example, the workbook for our second spring practice contains 90 logged plays and attempts across five tabs. Each tab captured fields specific to that part of practice.</p>
+        <table class="football-practice-table" aria-label="Spring Ball Practice 2 breakdown">
+          <thead>
+            <tr><th scope="col">Practice segment</th><th scope="col">Entries</th><th scope="col">Examples of what we tracked</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Receiver vs. defensive back</th><td>24</td><td>Players involved, whether the pass was caught, and reasons for incompletions</td></tr>
+            <tr><th scope="row">Punt</th><td>12</td><td>Snap-to-hand time, hand-to-kick time, hang time, and yardage</td></tr>
+            <tr><th scope="row">7-on-7</th><td>15</td><td>Play type, direction, player with the ball, and yardage</td></tr>
+            <tr><th scope="row">Team</th><td>27</td><td>Play type, running back alignment, and starting and ending yard lines</td></tr>
+            <tr><th scope="row">Field goal</th><td>12</td><td>Field position, snap-to-hand and hand-to-kick times, and whether the kick was made</td></tr>
+          </tbody>
+        </table>
       </section>
+      <p class="football-tools">I also used Python for internal scripts.</p>
     </div>
   </main>
   <footer class="site-footer container"><p>Max Feltner</p><a href="../index.html#projects">All projects</a></footer>
