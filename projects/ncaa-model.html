@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NCAA Tournament Selection &amp; Seeding Model | Max Feltner</title>
-  <meta name="description" content="A tournament selection and seeding model that correctly selected 67 of 68 teams for the fourth-place Butler team in the 2026 Men’s Final Four Analytics Challenge.">
+  <title>2026 NCAA Men’s Final Four Analytics Challenge | Max Feltner</title>
+  <meta name="description" content="Butler finished fourth in the undergraduate division of the 2026 NCAA Men’s Final Four Analytics Challenge. Our model correctly picked 67 of 68 tournament teams.">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -21,18 +21,14 @@
   <main id="main" class="container" tabindex="-1">
     <header class="detail-header">
       <a class="back-link" href="../index.html#projects">All projects</a>
-      <p class="eyebrow">Predictive Modeling · 2026</p>
-      <h1>NCAA Tournament Selection &amp; Seeding Model</h1>
-      <p class="detail-summary">I designed a model to predict which 68 teams would make the NCAA men’s tournament and how the committee would seed them.</p>
+      <p class="eyebrow">Tournament Selection &amp; Seeding</p>
+      <h1>2026 NCAA Men’s Final Four Analytics Challenge</h1>
+      <p class="detail-summary">Our four-person Butler team finished <strong>fourth in the undergraduate division</strong>. Our model correctly picked <strong>67 of the 68 teams</strong> in the NCAA men’s tournament and projected the overall seed order.</p>
     </header>
     <div class="detail-layout">
       <section class="detail-section">
-        <h2>My contribution</h2>
-        <p>I chose the predictors and built the data pipeline for our four-person Butler team. We picked <strong>67 of the 68 teams</strong> in the field and finished <strong>fourth</strong> in the undergraduate division of the 2026 Men’s Final Four Analytics Challenge.</p>
-      </section>
-
-      <section class="detail-section">
         <h2>Selecting and ordering the field</h2>
+        <p>I chose the predictors and built the data pipeline for the selection model.</p>
         <p>I built a two-stage selection ensemble. The first stage learned what clear qualifiers looked like, including strong teams that had earned automatic entry by winning their conference tournament. The second used records against stronger opponents and schedule strength to evaluate closely contested places. I combined the two scores, then averaged the estimates from 2022–2025 with more weight on recent seasons.</p>
         <p>The models were generalized additive models, which let some relationships curve instead of forcing each change in a predictor to have the same effect. For the closely contested places, I built a score that gave more credit for wins against strong opponents and penalized losses to weaker opponents more heavily.</p>
         <figure>

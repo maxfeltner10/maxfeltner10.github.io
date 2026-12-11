@@ -40,9 +40,11 @@
 .site-header nav [aria-current="page"]{color:var(--accent);text-decoration:underline}
 .education-school{font-size:1.1rem;letter-spacing:0;margin:0 0 8px}
 .education-school span{font-size:14px;font-weight:400;color:var(--muted);margin-left:8px}
-.education-gmat{margin-top:14px;color:var(--muted);font-size:14px}
-.education-gmat summary{width:fit-content;cursor:pointer;color:var(--accent)}
-.education-gmat ul{margin:6px 0 0;padding-left:20px}
+.gmat-score{margin-top:14px;color:var(--muted);font-size:14px}
+.gmat-score summary{width:fit-content;cursor:pointer;color:var(--accent)}
+.gmat-score summary strong{margin-inline:4px;font-size:1.4rem;font-weight:700}
+.gmat-score summary span{color:var(--muted)}
+.gmat-score ul{margin:6px 0 0;padding-left:20px}
 .detail-section caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:8px}
 .detail-section table{margin:18px 0}
 .detail-section th,.detail-section td{vertical-align:top;overflow-wrap:break-word}

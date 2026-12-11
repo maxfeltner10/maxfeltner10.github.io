@@ -10,13 +10,13 @@ const projects = [
     pagePath: "projects/806ology.html"
   },
   {
-    id: "ncaa-model",
-    title: "NCAA Tournament Selection & Seeding Model",
-    category: "Predictive Modeling",
-    description: "I designed the selection model and data pipeline for our four-person Butler team. We picked 67 of the 68 teams in the field and finished fourth in the 2026 Men’s Final Four Analytics Challenge.",
-    technologies: ["R","Generalized additive models","Ensembles"],
+    id: "cfp-forecast-lab",
+    title: "CFP Projection Lab",
+    category: "Forecasting & Scenario Analysis",
+    description: "I built an app to forecast the 12-team College Football Playoff and show how changing a game result can reshape the field. It simulates the remaining season, resolves conference tiebreakers, and estimates the selection committee’s rankings.",
+    technologies: ["Python","PyTorch","Monte Carlo"],
     featured: true,
-    pagePath: "projects/ncaa-model.html"
+    pagePath: "projects/cfp-forecast-lab.html"
   },
   {
     id: "golf-dispersion",
@@ -28,13 +28,13 @@ const projects = [
     pagePath: "projects/golf-dispersion.html"
   },
   {
-    id: "cfp-forecast-lab",
-    title: "CFP Forecast Lab",
-    category: "Forecasting & Scenario Analysis",
-    description: "I built an app to forecast the 12-team College Football Playoff and show how changing a game result can reshape the field. It simulates the remaining season, resolves conference tiebreakers, and estimates the selection committee’s rankings.",
-    technologies: ["Python","PyTorch","Monte Carlo"],
+    id: "ncaa-model",
+    title: "2026 NCAA Men’s Final Four Analytics Challenge",
+    category: "Tournament Selection & Seeding",
+    description: "Our Butler team finished fourth in the undergraduate division. Our model correctly picked 67 of 68 teams in the NCAA men’s tournament and projected the overall seed order.",
+    technologies: ["R","Generalized additive models","Ensembles"],
     featured: true,
-    pagePath: "projects/cfp-forecast-lab.html"
+    pagePath: "projects/ncaa-model.html"
   },
   {
     id: "pga-tour-putting",
