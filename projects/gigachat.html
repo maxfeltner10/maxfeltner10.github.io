@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GigaChat | Max Feltner</title>
-  <meta name="description" content="Max Feltner’s ASP.NET Core API and SQL Server work for a team messaging application.">
+  <meta name="description" content="How Max Feltner led backend development, designed the SQL Server database, and connected React to the ASP.NET Core API for GigaChat.">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -21,14 +21,54 @@
   <main id="main" class="container" tabindex="-1">
     <header class="detail-header">
       <a class="back-link" href="../index.html#projects">All projects</a>
-      <p class="eyebrow">Backend Development</p>
+      <p class="eyebrow">Full-Stack Development &middot; Backend Architecture</p>
       <h1>GigaChat</h1>
-      <p class="detail-summary">I built the API and set up the database for our team’s messaging app.</p>
+      <p class="detail-summary">I led backend development, designed the relational database, and connected the React frontend to the API. Our three-person team built GigaChat in two capstone sprints, and I completed <strong>22 of the project’s 36 user stories (about 61%)</strong>.</p>
     </header>
     <div class="detail-layout">
       <section class="detail-section">
-        <h2>API and database work</h2>
-        <p>I built the endpoints in ASP.NET Core and used Entity Framework Core to connect the app to SQL Server. I completed 22 of our 36 user stories.</p>
+        <h2 id="technical-architecture">Technical architecture</h2>
+        <ol class="architecture-flow" role="list" aria-labelledby="technical-architecture">
+          <li><strong>React frontend</strong><span>Login, contacts, messaging, and profiles</span></li>
+          <li><strong>JavaScript service layer</strong><span>Sends HTTP requests and handles JSON responses</span></li>
+          <li><strong>ASP.NET Core Web API</strong><span>Routes requests to controllers</span></li>
+          <li><strong>C# repository layer</strong><span>Applies business rules and handles database operations</span></li>
+          <li><strong>Entity Framework Core</strong><span>Maps C# models to relational tables</span></li>
+          <li><strong>SQL Server</strong><span>Stores application data</span></li>
+        </ol>
+      </section>
+
+      <section class="detail-section">
+        <h2>Relational database design</h2>
+        <p>I designed the SQL Server schema for accounts, contacts, conversations, messages, blocked users, and application feedback. I used primary and foreign keys, constraints, and one-to-many relationships to maintain data integrity and reduce duplication.</p>
+        <p>I generated C# data models from the existing schema with Entity Framework Core. I implemented a repository layer to keep business rules and database operations out of the API controllers.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>REST API development</h2>
+        <p>I built ASP.NET Core endpoints for four areas of the app.</p>
+        <ul>
+          <li><strong>Accounts.</strong> Registration, login, password hashing and verification, profile editing, avatar storage, and availability status.</li>
+          <li><strong>Contacts.</strong> User search, adding and removing contacts, blocking and unblocking users, and checking contact availability.</li>
+          <li><strong>Messaging.</strong> Conversation creation, message retrieval and search, and tools to send, edit, delete, or mark a message as important.</li>
+          <li><strong>Administration.</strong> Admin login and user activity statistics.</li>
+        </ul>
+        <p>I added rules to prevent duplicate conversations, allow only the original sender to edit or delete a message, and keep contact and blocked-user records consistent.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>React integration</h2>
+        <p>I connected login to the existing React authentication context so users could navigate after signing in. I also wired the contact management interface to the API, replacing mock data and browser storage with data persisted in SQL Server.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Team delivery</h2>
+        <p>We used Azure DevOps to manage user stories, estimate effort, track both sprints, and host our shared Git repository. I helped break requirements into development tasks, tested API integration with Swagger, and resolved API communication issues, dependency problems, and merge conflicts.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Technologies</h2>
+        <p>C#, ASP.NET Core Web API, Entity Framework Core, SQL Server, React, JavaScript, Swagger, Git, and Azure DevOps.</p>
       </section>
     </div>
   </main>

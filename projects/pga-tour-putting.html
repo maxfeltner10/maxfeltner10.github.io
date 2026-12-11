@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PGA Tour Putting Research | Max Feltner</title>
-  <meta name="description" content="A study of whether golfers putt above their historical baseline after a poor round, with chronological validation and holdout results.">
+  <title>Regression to the Mean in Professional Golf | Max Feltner</title>
+  <meta name="description" content="An analysis of 23 years of PGA Tour data testing whether poor putting rounds are followed by above-baseline performance and whether that helps predict the next round.">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -22,34 +22,163 @@
     <header class="detail-header">
       <a class="back-link" href="../index.html#projects">All projects</a>
       <p class="eyebrow">Probability &amp; Forecast Validation</p>
-      <h1>PGA Tour Putting Research</h1>
-      <p class="detail-summary">I tested whether PGA Tour golfers putt better than usual in the round after a poor performance.</p>
+      <h1>Regression to the Mean in Professional Golf</h1>
+      <nav id="plots" class="golf-figure-links" aria-label="Research figures">
+        <strong>Figures</strong>
+        <a href="#figure-improvement">Improvement</a>
+        <a href="#figure-hypothesis">Hypothesis test</a>
+        <a href="#figure-categories">Strokes-gained categories</a>
+        <a href="#figure-baseline">Historical baseline</a>
+      </nav>
     </header>
     <div class="detail-layout">
       <section class="detail-section">
-        <h2>A baseline set before the tournament</h2>
-        <p>I built a baseline from each golfer’s last 100 eligible putting rounds, all played before the target tournament. Using <a href="https://datagolf.com/">Data Golf</a> strokes-gained putting data, I measured how far above or below that same baseline a golfer finished in Rounds 1 and 2 of eligible single-course PGA Tour events. A positive deviation means the golfer putted better than their historical average.</p>
-        <p>In development, after a first round more than three strokes below baseline, <strong>97.3%</strong> of second rounds improved and <strong>46.8%</strong> exceeded baseline. I found no systematic overshoot.</p>
+        <h2>The research question</h2>
+        <p>In golf, there is a common belief that a player who putts unusually poorly in one round is due for a good putting round the next day. I wanted to see if historical data supported this idea.</p>
+        <p>My hypothesis was that golfers would not simply return to their historical average, but would actually exceed it. For example, if a golfer who typically gains 0.25 strokes putting loses two strokes in the first round, would their expected second-round performance exceed 0.25 strokes?</p>
+        <p>Given the variability of putting performance, I expected putting to show the strongest evidence of overcorrection among the strokes-gained categories.</p>
       </section>
 
       <section class="detail-section">
-        <h2>Round-to-round association</h2>
-        <p>I estimated how much the Round 2 deviation changed per stroke of Round 1 deviation. A negative slope would indicate that lower first-round deviations were associated with higher second-round deviations.</p>
-        <table>
-          <caption>Regression slope by evaluation period, in strokes per stroke</caption>
-          <thead><tr><th scope="col">Period</th><th scope="col">Round pairs</th><th scope="col">Slope (95% CI)</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Development, 2004–2022</th><td>47,085</td><td>+0.0302 <span class="interval">[+0.0209, +0.0395]</span></td></tr>
-            <tr><th scope="row">Validation, 2023–2024</th><td>5,418</td><td>−0.0052 <span class="interval">[−0.0341, +0.0237]</span></td></tr>
-            <tr><th scope="row">Holdout, 2025–2026</th><td>5,567</td><td>+0.0357 <span class="interval">[+0.0074, +0.0641]</span></td></tr>
-          </tbody>
-        </table>
+        <h2>Building the research dataset</h2>
+        <p>Using the <a href="https://datagolf.com/">Data Golf API</a>, I built a Python pipeline to collect, process, and analyze 23 years of historical PGA Tour data.</p>
+        <ul>
+          <li><strong>390,051</strong> historical player-round observations</li>
+          <li><strong>988</strong> tournament editions</li>
+          <li><strong>3,676</strong> professional golfers</li>
+          <li><strong>58,070</strong> eligible first-to-second-round putting pairs in the primary analysis</li>
+        </ul>
+        <p>I calculated each golfer’s historical average using their previous 100 eligible rounds, excluding multi-course tournaments to improve comparability. I kept this average fixed throughout each tournament so that a golfer’s first-round performance would not affect the baseline used to evaluate their second round.</p>
+        <p>While putting was the primary focus of the project, I also investigated all six strokes-gained categories, different historical window lengths, and performance between later rounds of tournaments.</p>
       </section>
 
       <section class="detail-section">
-        <h2>Choosing a forecast</h2>
-        <p>I compared the historical baseline with a forecast adjusted for Round 1. The adjustment worsened validation root mean squared error (RMSE) from 1.699795 to 1.700745 strokes. Holdout RMSE fell from 1.685423 to 1.684343 strokes, an improvement of about one thousandth of a stroke. The paired error interval included zero. I kept the historical baseline as the selected forecast.</p>
-        <p>Both deviations subtract the same estimated baseline. If that estimate is too high or too low, both deviations shift in the same direction. This shared error can contribute to a positive association.</p>
+        <h2>Testing my hypothesis</h2>
+        <p>An important distinction in this project was the difference between improving upon a poor performance and actually exceeding a historical average.</p>
+        <div class="golf-result">
+          <div>
+            <p>After a first round more than three strokes below a golfer’s historical putting average:</p>
+            <ul>
+              <li><strong>97.3%</strong> of second rounds improved upon the first.</li>
+              <li><strong>46.8%</strong> exceeded the golfer’s historical average.</li>
+            </ul>
+          </div>
+          <figure id="figure-improvement" class="golf-figure">
+            <picture>
+              <source media="(max-width: 590px)" type="image/svg+xml" width="435" height="345" srcset="../assets/figures/regression-to-the-mean/01-improvement-vs-overcorrection-compact.svg">
+              <source type="image/svg+xml" srcset="../assets/figures/regression-to-the-mean/01-improvement-vs-overcorrection.svg">
+              <img src="../assets/figures/regression-to-the-mean/01-improvement-vs-overcorrection.png" width="1950" height="960" loading="lazy" alt="Of 1,784 development round pairs, 97.31% improved on the first round and 46.80% exceeded the historical putting average. The reference rate, adjusted for the mix of golfers, was 50.07%.">
+            </picture>
+            <figcaption><strong>Figure 1.</strong> After a first round more than three strokes below their historical putting average, golfers improved in 97.3% of second rounds and exceeded that average in 46.8%. <a href="../assets/figures/regression-to-the-mean/01-improvement-vs-overcorrection.pdf" aria-label="Figure 1 PDF, improvement versus exceeding the historical average">PDF</a></figcaption>
+          </figure>
+        </div>
+        <p>While almost every golfer improved following an extremely poor round, fewer than half exceeded their historical average. This was an early indication that my original hypothesis might not be supported by the data.</p>
+        <p>I then used linear regression to measure the relationship between first- and second-round deviations from each golfer’s historical average. A negative coefficient would support my hypothesis, while a positive coefficient would indicate that above-average rounds tend to be followed by slightly above-average rounds and vice versa.</p>
+        <p>I divided the data chronologically into three periods and calculated confidence intervals that accounted for repeated observations of the same golfers and shared tournament conditions.</p>
+        <figure id="figure-hypothesis" class="golf-figure">
+          <picture>
+            <source media="(max-width: 590px)" type="image/svg+xml" width="435" height="410" srcset="../assets/figures/regression-to-the-mean/02-hypothesis-test-compact.svg">
+            <source type="image/svg+xml" srcset="../assets/figures/regression-to-the-mean/02-hypothesis-test.svg">
+            <img src="../assets/figures/regression-to-the-mean/02-hypothesis-test.png" width="1950" height="1170" loading="lazy" alt="Forest plot of putting regression coefficients. Development and holdout estimates are positive, with 95% confidence intervals above zero. The validation interval spans both sides of zero. A negative coefficient is in the hypothesized direction.">
+          </picture>
+          <figcaption><strong>Figure 2.</strong> Development and holdout showed small positive relationships. The validation confidence interval crossed zero. <a href="../assets/figures/regression-to-the-mean/02-hypothesis-test.pdf" aria-label="Figure 2 PDF, putting hypothesis test">PDF</a></figcaption>
+        </figure>
+        <p>Contrary to my expectations, I found a small positive relationship in both the development and holdout periods. The results did not support my original hypothesis.</p>
+        <details class="golf-results-table">
+          <summary>Regression results by period</summary>
+          <table>
+            <caption>Regression coefficient by evaluation period, in strokes per stroke</caption>
+            <thead>
+              <tr><th scope="col">Evaluation period</th><th scope="col">Round pairs</th><th scope="col">Coefficient (95% CI)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Development, 2004–2022</th><td>47,085</td><td>+0.0302 <span class="interval">[+0.0209, +0.0395]</span></td></tr>
+              <tr><th scope="row">Validation, 2023–2024</th><td>5,418</td><td>−0.0052 <span class="interval">[−0.0341, +0.0237]</span></td></tr>
+              <tr><th scope="row">Holdout, 2025–2026</th><td>5,567</td><td>+0.0357 <span class="interval">[+0.0074, +0.0641]</span></td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="detail-section">
+        <h2>Comparing different aspects of golf performance</h2>
+        <p>I was also interested in whether putting behaved differently from other aspects of a golfer’s game.</p>
+        <figure id="figure-categories" class="golf-figure">
+          <picture>
+            <source media="(max-width: 590px)" type="image/svg+xml" width="435" height="465" srcset="../assets/figures/regression-to-the-mean/03-category-comparison-compact.svg">
+            <source type="image/svg+xml" srcset="../assets/figures/regression-to-the-mean/03-category-comparison.svg">
+            <img src="../assets/figures/regression-to-the-mean/03-category-comparison.png" width="1950" height="1350" loading="lazy" alt="All six development-period regression estimates and their 95% confidence intervals are above zero. Off the Tee has the highest estimate at +0.1042, and putting is highlighted near the low end at +0.0302. Tee to Green and Total are aggregates.">
+          </picture>
+          <figcaption><strong>Figure 3.</strong> Off-the-tee performance showed a stronger round-to-round relationship than putting. The two aggregate measures combine other categories. <a href="../assets/figures/regression-to-the-mean/03-category-comparison.pdf" aria-label="Figure 3 PDF, strokes-gained category comparison">PDF</a></figcaption>
+        </figure>
+        <p>All six categories showed positive relationships. Off-the-tee performance showed a considerably stronger association between rounds than putting, although none of the categories supported my original overcorrection hypothesis in the primary development analysis.</p>
+        <details class="golf-results-table">
+          <summary>Coefficients by strokes-gained category</summary>
+          <table>
+            <caption>Development coefficients by strokes-gained category</caption>
+            <thead>
+              <tr><th scope="col">Strokes-gained category</th><th scope="col">Development regression coefficient</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Off the Tee</th><td>+0.1042</td></tr>
+              <tr><th scope="row">Tee to Green</th><td>+0.1004</td></tr>
+              <tr><th scope="row">Total</th><td>+0.0842</td></tr>
+              <tr><th scope="row">Approach</th><td>+0.0583</td></tr>
+              <tr><th scope="row">Putting</th><td>+0.0302</td></tr>
+              <tr><th scope="row">Around the Green</th><td>+0.0200</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="detail-section">
+        <h2>Questioning the results</h2>
+        <p>Although I found a small positive relationship between consecutive putting rounds, I wanted to understand whether the way I calculated each golfer’s historical average could have influenced my results.</p>
+        <p>A golfer’s previous 100 rounds provide an estimate of their ability, but that estimate is not perfect. If I underestimate their ability, both of their next two rounds are more likely to appear above average. This can create a positive relationship in my data even if the two performances are independent.</p>
+        <p>To investigate this, I ran simulations and repeated the analysis using different numbers of historical rounds.</p>
+        <figure id="figure-baseline" class="golf-figure">
+          <picture>
+            <source media="(max-width: 590px)" type="image/svg+xml" width="435" height="755" srcset="../assets/figures/regression-to-the-mean/04-historical-baseline-investigation-compact.svg">
+            <source type="image/svg+xml" srcset="../assets/figures/regression-to-the-mean/04-historical-baseline-investigation.svg">
+            <img src="../assets/figures/regression-to-the-mean/04-historical-baseline-investigation.png" width="1950" height="2175" loading="lazy" alt="In the hypothetical example, estimating the baseline 0.20 strokes too low raises both measured deviations by 0.20 strokes. On the same 39,904 development round pairs, the observed coefficient declines from +0.0526 at 25 historical rounds to +0.0258 at 150. A dashed theoretical curve illustrates shared baseline error under stable ability and independent round errors.">
+          </picture>
+          <figcaption><strong>Figure 4.</strong> An underestimated baseline raises both measured deviations. Using the same 39,904 round pairs, the observed relationship weakened as more historical rounds went into the average. <a href="../assets/figures/regression-to-the-mean/04-historical-baseline-investigation.pdf" aria-label="Figure 4 PDF, historical baseline investigation">PDF</a></figcaption>
+        </figure>
+        <p id="baseline-sample-note"><em>These estimates use the same 39,904 round pairs to ensure that differences in the coefficients are not simply caused by changes in which golfers or tournaments are included.</em></p>
+        <p>I found that the positive relationship became weaker as I increased the number of rounds used to estimate each golfer’s ability.</p>
+        <p>This raised the possibility that some of the relationship I initially found was a result of my methodology rather than an actual connection between consecutive putting performances.</p>
+        <details class="golf-results-table">
+          <summary>Coefficients by historical averaging window</summary>
+          <table>
+            <caption>Development coefficients by historical averaging window</caption>
+            <thead>
+              <tr><th scope="col">Historical rounds</th><th scope="col">Regression coefficient<sup><a href="#baseline-sample-note" aria-label="Common sample note">*</a></sup></th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">25</th><td>+0.0526</td></tr>
+              <tr><th scope="row">50</th><td>+0.0358</td></tr>
+              <tr><th scope="row">100</th><td>+0.0279</td></tr>
+              <tr><th scope="row">150</th><td>+0.0258</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="detail-section">
+        <h2>Does the relationship improve predictions?</h2>
+        <p>Despite the statistical significance of the positive relationship, it explained only 0.0892% of the variation in second-round deviations from the historical putting average.</p>
+        <p>I tested whether incorporating first-round performance could improve predictions compared to simply using a golfer’s historical average.</p>
+        <p>The adjusted model performed slightly worse on the validation data and reduced holdout prediction error by only 0.064%. The improvement was too small and uncertain to establish that the more complex model was better.</p>
+        <p>Based on these results, I retained the historical average as my recommended putting forecast.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>What I learned</h2>
+        <p>I started this project expecting to find evidence that golfers were more likely to outperform their historical averages after particularly poor rounds. Ultimately, the data did not support that hypothesis.</p>
+        <p>Some of the most interesting work came after finding the opposite of what I expected. Rather than simply accepting the positive relationship, I wanted to understand why it existed and whether the way I designed my analysis contributed to it.</p>
+        <p>This led me to explore questions about probability, estimation error, and the reliability of historical averages that I had not initially considered.</p>
+        <p>One area I would like to investigate further is how to best estimate a golfer’s underlying ability. Using more historical rounds reduces the uncertainty of an average under stable playing ability, but older performances may no longer accurately represent how well a golfer plays today.</p>
+        <p>Although I did not find the relationship I was originally looking for, the project gave me a better understanding of regression to the mean and the importance of questioning both my original assumptions and the results of my own analysis.</p>
       </section>
     </div>
   </main>

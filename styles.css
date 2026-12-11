@@ -46,6 +46,20 @@
 .detail-section table{margin:18px 0}
 .detail-section th,.detail-section td{vertical-align:top;overflow-wrap:break-word}
 .detail-section .interval{display:block}
+.golf-figure-links{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:14px}
+.golf-figure-links strong{color:var(--muted)}
+.detail-section .golf-figure{max-width:650px;padding-top:12px;border-top:1px solid var(--rule)}
+.golf-figure img{width:100%}
+.detail-section .golf-figure figcaption{font-size:14px}
+.golf-figure figcaption a{margin-inline-start:.25em}
+.golf-results-table{max-width:650px}
+.golf-results-table summary{width:fit-content;cursor:pointer;color:var(--accent);font-size:14px;font-weight:600}
+.golf-results-table summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+@media(min-width:900px){
+  .golf-result{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:center;margin-bottom:24px}
+  .golf-result > div > :last-child{margin-bottom:0}
+  .detail-section .golf-result .golf-figure{margin:0;padding:0;border:0}
+}
 @media(max-width:700px){
   .homepage .site-header nav{gap:8px 18px}
   .detail-section th,.detail-section td{padding:10px 5px}
@@ -54,3 +68,59 @@
   .evidence-table th:last-child{width:32%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.metrics.metrics-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){
+  .metrics.metrics-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.architecture-flow {
+  display: grid;
+  gap: 18px;
+  max-width: 690px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.architecture-flow li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: baseline;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 12px 18px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.architecture-flow strong {
+  color: var(--accent);
+}
+.architecture-flow span {
+  font-size: 14px;
+}
+.architecture-flow li + li::before,
+.architecture-flow li + li::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+}
+.architecture-flow li + li::before {
+  top: -16px;
+  height: 11px;
+  border-left: 1px solid var(--muted);
+  transform: translateX(-50%);
+}
+.architecture-flow li + li::after {
+  top: -11px;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--muted);
+  border-bottom: 1px solid var(--muted);
+  transform: translateX(-50%) rotate(45deg);
+}
+@media (max-width: 600px) {
+  .architecture-flow li {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,6 +1,15 @@
 // The array order determines display order within each section.
 const projects = [
   {
+    id: "806ology",
+    title: "806ology",
+    category: "College Basketball Forecasting",
+    description: "I built an in-season forecasting platform for 365 Division I basketball programs. It uses 10,000 simulated seasons per forecast to estimate NCAA Tournament selection, seeding, and advancement probabilities.",
+    technologies: ["Python","Generalized additive models","Monte Carlo"],
+    featured: true,
+    pagePath: "projects/806ology.html"
+  },
+  {
     id: "ncaa-model",
     title: "NCAA Tournament Selection & Seeding Model",
     category: "Predictive Modeling",
@@ -29,9 +38,9 @@ const projects = [
   },
   {
     id: "pga-tour-putting",
-    title: "PGA Tour Putting Research",
+    title: "Regression to the Mean in Professional Golf",
     category: "Statistical Research",
-    description: "I used 100 prior rounds to estimate each golfer’s usual putting. In the development sample, after first rounds more than three strokes below that baseline, 97.3% of second rounds improved and 46.8% exceeded it.",
+    description: "I analyzed 23 years of PGA Tour data to test whether golfers putt above their historical average after a poor round. In the development sample, after first rounds more than three strokes below baseline, 97.3% of second rounds improved and 46.8% exceeded baseline.",
     technologies: ["Python","Regression","Forecast validation"],
     featured: true,
     pagePath: "projects/pga-tour-putting.html"
@@ -71,14 +80,5 @@ const projects = [
     technologies: ["Python","Flask","Source citations"],
     featured: false,
     pagePath: "projects/ihsaa-handbook-chatbot.html"
-  },
-  {
-    id: "806ology",
-    title: "806ology",
-    category: "NCAA Basketball Rankings · Invitation-only Beta",
-    description: "I built a basketball rankings and bracket projection site with scheduled data refreshes. It keeps using the last valid forecast when new data fails validation.",
-    technologies: ["Python","Data validation","Versioned snapshots"],
-    featured: false,
-    pagePath: "projects/806ology.html"
   }
 ];

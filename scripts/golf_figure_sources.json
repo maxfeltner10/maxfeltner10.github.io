@@ -1,0 +1,55 @@
+{
+  "provenance": "Aggregate figures supplied by Max Feltner in the visual instructions. Overlapping values were checked against the revised portfolio write-up at the precision shown in each document.",
+  "primary_sources_unavailable": [
+    "docs/DEVELOPMENT_RESEARCH_REPORT.md",
+    "docs/PREDICTIVE_VALIDATION_REPORT.md",
+    "docs/BASELINE_METHODOLOGY.md",
+    "docs/STATISTICAL_ANALYSIS_SPEC.md",
+    "Phase 4 and Phase 5 statistical result tables"
+  ],
+  "improvement": {
+    "source": "Visual instructions, Figure 1. The write-up corroborates the two observed rates to one decimal place.",
+    "round_pairs": 1784,
+    "threshold_strokes_below_baseline": 3,
+    "improved_percent": 97.31,
+    "exceeded_percent": 46.80,
+    "composition_adjusted_reference_percent": 50.07
+  },
+  "hypothesis_test": {
+    "source": "Visual instructions, Figure 2, and the Testing my hypothesis table in the revised write-up.",
+    "periods": [
+      {"name": "Development", "years": "2004–2022", "round_pairs": 47085, "coefficient": 0.0302, "ci": [0.0209, 0.0395]},
+      {"name": "Validation", "years": "2023–2024", "round_pairs": 5418, "coefficient": -0.0052, "ci": [-0.0341, 0.0237]},
+      {"name": "Holdout", "years": "2025–2026", "round_pairs": 5567, "coefficient": 0.0357, "ci": [0.0074, 0.0641]}
+    ]
+  },
+  "categories": {
+    "source": "Visual instructions, Figure 3. All six point estimates also appear in the Comparing different aspects of golf performance table in the revised write-up.",
+    "baseline_rounds": 100,
+    "estimates": [
+      {"name": "Off the Tee", "coefficient": 0.1042, "ci": [0.0914, 0.1170]},
+      {"name": "Tee to Green", "coefficient": 0.1004, "ci": [0.0894, 0.1115], "aggregate": true},
+      {"name": "Total", "coefficient": 0.0842, "ci": [0.0743, 0.0940], "aggregate": true},
+      {"name": "Approach", "coefficient": 0.0583, "ci": [0.0481, 0.0684]},
+      {"name": "Putting", "coefficient": 0.0302, "ci": [0.0209, 0.0395]},
+      {"name": "Around the Green", "coefficient": 0.0200, "ci": [0.0107, 0.0292]}
+    ]
+  },
+  "baseline": {
+    "source": "Visual instructions, Figure 4, and the Questioning the results table and common-sample note in the revised write-up.",
+    "round_pairs": 39904,
+    "estimates": [
+      {"window": 25, "coefficient": 0.0526},
+      {"window": 50, "coefficient": 0.0358},
+      {"window": 100, "coefficient": 0.0279},
+      {"window": 150, "coefficient": 0.0258}
+    ],
+    "interval_status": "Confidence intervals for the common-sample estimates were unavailable.",
+    "hypothetical_golfer": {
+      "true_ability": 0.25,
+      "estimated_average": 0.05,
+      "performances": [0.50, 0.40]
+    },
+    "theory": "1 / (n + 1), under constant player ability and independent, identically distributed round errors. The curve illustrates a separate mathematical model."
+  }
+}
