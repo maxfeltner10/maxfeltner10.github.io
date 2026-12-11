@@ -215,32 +215,12 @@
   }
 }
 
-.project-row--806ology {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(100px, 27vw, 190px);
-  column-gap: clamp(12px, 3vw, 26px);
-  align-items: start;
-}
-
-.project-row--806ology .project-preview {
-  grid-row: span 2;
-  margin: 0;
-}
-
-.project-preview img,
 .project-806ology .case-figure img {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--rule);
   border-radius: 4px;
-}
-
-.project-preview figcaption {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.35;
 }
 
 .project-806ology .detail-header {
@@ -326,14 +306,4 @@
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
-}
-
-@media (max-width: 700px) {
-  .project-row--806ology .project-preview {
-    grid-row: auto;
-  }
-
-  .project-row--806ology .project-bottom {
-    grid-column: 1 / -1;
-  }
 }
