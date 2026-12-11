@@ -23,6 +23,7 @@
 .homepage .technologies{font-size:12px}
 .homepage .project-bottom a{font-size:13px}
 .homepage .project-links{display:flex;flex-wrap:wrap;column-gap:16px}
+.homepage .project-links .project-primary{font-weight:700;text-decoration:underline}
 .homepage .projects-section{margin-bottom:26px}
 .homepage .about-section{padding:8px 0 28px;gap:32px}
 .homepage .about-section p{font-size:14px}

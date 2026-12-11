@@ -11,7 +11,7 @@ const projects = [
   },
   {
     id: "cfp-forecast-lab",
-    title: "CFP Projection Lab",
+    title: "CFP Forecast Lab",
     category: "Forecasting & Scenario Analysis",
     description: "I built an app to forecast the 12-team College Football Playoff and show how changing a game result can reshape the field. It simulates the remaining season, resolves conference tiebreakers, and estimates the selection committee’s rankings.",
     technologies: ["Python","PyTorch","Monte Carlo"],
