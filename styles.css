@@ -170,3 +170,58 @@
     padding: 20px;
   }
 }
+
+.warren-project-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26%);
+  align-items: center;
+  gap: 8px 28px;
+}
+
+.warren-project-row .project-bottom {
+  grid-column: 1 / -1;
+}
+
+.warren-project-thumbnail {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.warren-figure img {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.detail-section .warren-figure-narrow {
+  max-width: 470px;
+}
+
+.warren-figure > a {
+  display: block;
+}
+
+.warren-figure-details summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.warren-figure-details summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+@media (max-width: 700px) {
+  .warren-project-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .warren-project-thumbnail {
+    max-width: 360px;
+  }
+}

@@ -30,20 +30,46 @@
       <section class="detail-section">
         <h2>Hand-tracing and checking the course map</h2>
         <p>I marked tees and green centers, traced playing lines and terrain boundaries, measured each hole’s image scale, and reviewed the proposed tree polygons. I measured all <strong>18 holes</strong> and completed the geometry needed to simulate driver strategy on <strong>14 par 4s and par 5s</strong>.</p>
+        <figure class="warren-figure warren-figure-narrow">
+          <a href="../assets/figures/warren/warren-tracer-capture.png"><img src="../assets/figures/warren/warren-tracer-capture.png" width="1600" height="1930" loading="lazy" decoding="async" alt="Hole 8 in the tracing tool with editable boundaries for the fairway, bunkers, and trees. A pink line marks the measured 434-yard distance between the two scale points."></a>
+          <figcaption>The tracing tool shows Hole 8’s edit handles, tee and green marks, and two-point scale measurement.</figcaption>
+        </figure>
         <p>On Hole 2, I used a <strong>442-yard</strong> straight-line reference to convert image pixels to yards. The scorecard lists <strong>462 yards</strong> along the playing route. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/docs/model_technical_explanation.md#10-hole-geometry">Geometry methods</a></p>
         <p>In a separate OpenStreetMap cross-check, I aligned the Hole 8 tracing using six bunkers and one green. I held the tee out of the alignment, and the traced tee landed <strong>1.5 yards</strong> from the mapped tee centroid. Across 13 comparable holes, the median absolute scale difference was <strong>0.65%</strong>. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/data/reports/warren_scale_registration.md">Registration report</a></p>
+        <details class="warren-figure-details">
+          <summary>See the Hole 8 alignment and tee check</summary>
+          <figure class="warren-figure warren-figure-narrow">
+            <a href="../assets/figures/warren/warren-trace-alignment.png"><img src="../assets/figures/warren/warren-trace-alignment.png" width="1400" height="1583" loading="lazy" decoding="async" alt="Solid tracing outlines overlaid on dashed OpenStreetMap outlines. The zoomed tee inset shows the traced tee and mapped tee center 1.5 yards apart."></a>
+            <figcaption>On Hole 8, the fitted scale was 0.2691 yards per pixel versus the measured 0.2708. The inset shows the tee, which was held out of the fit. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+          </figure>
+        </details>
       </section>
 
       <section class="detail-section">
         <h2>Collecting shot-level TourCast data</h2>
         <p>Round-level fairway percentage gives a hit rate. I needed to know how far shots went and how far they finished to either side. I collected TourCast data, validated the shot records, converted the coordinates to yards, and projected each endpoint onto a hole reference line to measure downrange and lateral distance.</p>
         <p>I started with <strong>35,359 usable tee shots across six events</strong> and expanded the dataset to <strong>97,922 shots from 327 golfers across 16 events</strong>. In <strong>99.43% of 2,646 consecutive-shot comparisons</strong>, the end of one shot matched the start of the next within half a yard. That supported using the coordinates as the ball’s resting position.</p>
+        <figure class="warren-figure">
+          <a href="../assets/figures/warren/tourcast-shot-density.png"><img src="../assets/figures/warren/tourcast-shot-density.png" width="1750" height="1295" loading="lazy" decoding="async" alt="Heat map of 97,922 tee shots from 16 Korn Ferry Tour events. The densest cluster is near zero sideways offset and 300 yards downrange."></a>
+          <figcaption>Each hole’s reference axis runs from its TourCast tee anchor toward its fairway-center anchor. The darker bins contain more resting positions.</figcaption>
+        </figure>
         <p>TourCast records lacked club choice and intended aim. I tested how filtering by distance to approximate driver use changed the dispersion estimates. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/docs/model_technical_explanation.md#4-tourcast-source-data">TourCast methods</a> · <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/docs/player_dispersion_research.md#3-what-was-verified-not-assumed">Expanded dataset verification</a></p>
+        <details class="warren-figure-details">
+          <summary>See how the distance cutoff changed the sample</summary>
+          <figure class="warren-figure">
+            <a href="../assets/figures/warren/tourcast-distance-filter.png"><img src="../assets/figures/warren/tourcast-distance-filter.png" width="1750" height="1093" loading="lazy" decoding="async" alt="Two bar charts compare distance cutoffs of 270, 280, 290, and 300 yards. Retained shots decrease from 28,639 to 15,800 while lateral standard deviation rises from 22.47 to 22.91 yards."></a>
+            <figcaption>In the original six events, raising the minimum tee-to-rest distance from 270 to 300 yards kept 45% fewer shots and increased lateral standard deviation by 0.44 yards.</figcaption>
+          </figure>
+        </details>
       </section>
 
       <section class="detail-section">
         <h2>Broadie’s benchmarks and landing probabilities</h2>
         <p>I reviewed <strong>11 candidate sources</strong> and implemented Mark Broadie’s published PGA TOUR benchmark for strokes remaining by lie and distance. From 150 yards, the benchmark is <strong>2.945 strokes from the fairway</strong> and <strong>3.19 from the rough</strong>. For each aim, I weighted values like these by the simulated chances of finishing in each lie at each distance. That lets a costlier miss outweigh a higher chance of hitting the fairway.</p>
+        <figure class="warren-figure">
+          <a href="../assets/figures/warren/broadie-expected-strokes-example.png"><img src="../assets/figures/warren/broadie-expected-strokes-example.png" width="1750" height="1137" loading="lazy" decoding="async" alt="A worked example weights 2.945 fairway strokes at 60% and 3.190 rough strokes at 40%, giving 3.043 expected strokes remaining."></a>
+          <figcaption>With an illustrative 60% fairway and 40% rough split at 150 yards, the expected total is 4.043 strokes including the tee shot, or 4.195 with Warren’s assumed multiplier on strokes remaining.</figcaption>
+        </figure>
         <p>For putting, I reproduced the roughly <strong>50% one-putt probability at eight feet</strong>. The printed three-putt parameters failed to reproduce the published checks, so I digitized the fitted average-putts curve and checked it against the paper’s reported values. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/data/reports/landing_value_model_research.md">Valuation research</a></p>
         <p>For Warren, I applied an assumed <strong>1.05 multiplier</strong> to future strokes from the PGA TOUR benchmark. Out of bounds adds the stroke-and-distance penalty and assumes the golfer re-tees with the same aim, so the calculation accounts for repeated misses. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/docs/v2_valuation.md">Valuation rules</a></p>
       </section>
@@ -51,24 +77,35 @@
       <section class="detail-section">
         <h2>What the model changed on Hole 2</h2>
         <p>At the same planned resting distance of 301.5 yards, the model moved the aim about 12 yards right of the traced centerline. It gave up some fairways to reduce the costlier miss into the trees. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/data/reports/warren_v1_course_audit.json">Warren simulation audit</a></p>
+        <figure class="warren-figure">
+          <a href="../assets/figures/warren/warren-hand-trace-to-aim.png"><img src="../assets/figures/warren/warren-hand-trace-to-aim.png" width="1750" height="1365" loading="lazy" decoding="async" alt="Map of the traced Hole 2 geometry. The dashed reference aim and solid lower-strokes aim reach the same planned distance. The solid aim points farther right from the tee."></a>
+          <figcaption>Across 20,000 simulated shots per aim, finishes in the left-side trees fell from 10.5% to 4.3%. The table includes tree finishes on either side.</figcaption>
+        </figure>
         <table>
           <caption>Simulated results by aim on Hole 2</caption>
           <thead><tr><th scope="col">Outcome</th><th scope="col">Centerline aim</th><th scope="col">Lower-strokes aim</th></tr></thead>
           <tbody>
             <tr><th scope="row">Fairways</th><td>57.3%</td><td>48.6%</td></tr>
-            <tr><th scope="row">Tree exposure</th><td>10.9%</td><td>4.8%</td></tr>
+            <tr><th scope="row">All tree finishes</th><td>10.9%</td><td>4.8%</td></tr>
             <tr><th scope="row">Expected strokes</th><td>4.280</td><td>4.246</td></tr>
           </tbody>
         </table>
-        <figure class="golf-figure">
-          <img src="../assets/figures/warren-hole-2-aim-overlay.webp" width="900" height="780" loading="lazy" alt="Aerial of the Hole 2 landing area. The centerline target is left of the lower-strokes target, and the simulated pattern shifts right, away from the trees on the left.">
-          <figcaption>The dots mark the two aim points at the same planned resting distance. Each outline contains about 80% of simulated finishes. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/coursepictures/warrengc/warrengc2.png">CollegeSG aerial</a></figcaption>
-        </figure>
+        <details class="warren-figure-details">
+          <summary>See both shot patterns on the aerial</summary>
+          <figure class="warren-figure">
+            <a href="../assets/figures/warren-hole-2-aim-overlay.webp"><img src="../assets/figures/warren-hole-2-aim-overlay.webp" width="900" height="780" loading="lazy" decoding="async" alt="Aerial of the Hole 2 landing area. The centerline target is left of the lower-strokes target, and the simulated pattern shifts right, away from the trees on the left."></a>
+            <figcaption>The dots mark the two aim points at the same planned resting distance. Each outline contains about 80% of simulated finishes. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/coursepictures/warrengc/warrengc2.png">CollegeSG aerial</a></figcaption>
+          </figure>
+        </details>
       </section>
 
       <section class="detail-section">
         <h2>What I tested and kept</h2>
         <p>In the tournament scorecards, Warren’s two par 5s, Holes 5 and 17, played <strong>0.12 and 0.23 strokes harder</strong> than the model estimated, respectively. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/data/reports/validation/warren-gc_scoring_validation.md">Scoring check</a></p>
+        <figure class="warren-figure">
+          <a href="../assets/figures/warren/warren-observed-vs-modeled.png"><img src="../assets/figures/warren/warren-observed-vs-modeled.png" width="1925" height="1155" loading="lazy" decoding="async" alt="Two scatterplots compare observed and modeled scoring on 14 holes, in total strokes and relative to par. The two par 5s, Holes 5 and 17, are above the line of agreement."></a>
+          <figcaption>Each pair of marks compares two modeled aims with the same observed scoring average for a hole. The observed averages pool the 2024 and 2025 tournaments.</figcaption>
+        </figure>
         <p>In a separate test on held-out tee shots, fitting individual shot patterns produced small, inconsistent gains, so I kept the shared baseline. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/docs/personalized_golfer_phase2b_sample_size.md">Personalization study</a></p>
         <p>A later preview tested two synthetic profiles on Hole 3. Reusing the original aim and distance cost 0.00171 modeled strokes for one profile, within the 0.02-stroke tolerance, and 0.02366 for the other, just outside it. Individual aiming recommendations still need shot-level testing with intended targets. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/docs/course_management_walkthrough.md">Strategy walkthrough</a></p>
       </section>
@@ -76,7 +113,16 @@
       <section class="detail-section">
         <h2>A scouting dashboard for coaches</h2>
         <p>I turned the scorecards from the model check into a separate scouting and performance dashboard for the 2024 and 2025 Fighting Irish Classic. It covers <strong>504 complete player-rounds</strong> and <strong>9,072 hole scores</strong>. I verified <strong>144 summaries</strong> against an independent recount. A coach can compare editions, filter by round, and drill into individual holes and team rosters.</p>
-        <p>Hole 10 led both years in double bogeys or worse, which makes it a candidate for practice-round time. UCLA won the 2025 tournament at <strong>7 under</strong>, yet its five-player roster gave up <strong>3.36 strokes</strong> to the same-hole, same-round field benchmark on Hole 8 across 15 plays. A coach can pull up those scorecards and ask the players what happened before deciding what to rehearse. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/docs/HANDOFF.md">Scouting and performance verification</a></p>
+        <figure class="warren-figure">
+          <a href="../assets/figures/warren/warren-scouting-dashboard.png"><img src="../assets/figures/warren/warren-scouting-dashboard.png" width="2720" height="1660" loading="lazy" decoding="async" alt="Fighting Irish Classic scouting dashboard with both editions selected. Practice-round priorities highlight Holes 10, 5, and 11, above the edition and round filters."></a>
+          <figcaption>The scouting dashboard puts practice-round priorities above the filterable 18-hole comparison.</figcaption>
+        </figure>
+        <p>Hole 10 led both years in double bogeys or worse, which makes it a candidate for practice-round time.</p>
+        <figure class="warren-figure">
+          <a href="../assets/figures/warren/warren-double-bogey-risk.png"><img src="../assets/figures/warren/warren-double-bogey-risk.png" width="1872" height="1111" loading="lazy" decoding="async" alt="Double-bogey-or-worse rates for all 18 Warren holes in 2024 and 2025. Hole 10 led both editions at 12.7% and 11.1%, respectively."></a>
+          <figcaption>On Hole 10, 32 of 252 scores were double bogey or worse in 2024, and 28 of 252 in 2025.</figcaption>
+        </figure>
+        <p>UCLA won the 2025 tournament at <strong>7 under</strong>, yet its five-player roster gave up <strong>3.36 strokes</strong> to the same-hole, same-round field benchmark on Hole 8 across 15 plays. A coach can pull up those scorecards and ask the players what happened before deciding what to rehearse. <a href="https://github.com/maxfeltner10/CollegeSG/blob/d53ea114bda8f96dbdbd836c953be4181d29db1b/docs/HANDOFF.md">Scouting and performance verification</a></p>
       </section>
     </div>
   </main>
