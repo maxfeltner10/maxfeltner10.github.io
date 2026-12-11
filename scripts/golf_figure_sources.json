@@ -1,7 +1,6 @@
 {
   "provenance": "Aggregate figures supplied by Max Feltner in the visual instructions. Overlapping values were checked against the revised portfolio write-up at the precision shown in each document.",
   "primary_sources_unavailable": [
-    "docs/DEVELOPMENT_RESEARCH_REPORT.md",
     "docs/PREDICTIVE_VALIDATION_REPORT.md",
     "docs/BASELINE_METHODOLOGY.md",
     "docs/STATISTICAL_ANALYSIS_SPEC.md",
@@ -36,20 +35,14 @@
     ]
   },
   "baseline": {
-    "source": "Visual instructions, Figure 4, and the Questioning the results table and common-sample note in the revised write-up.",
+    "source": "regToMeanPGA docs/DEVELOPMENT_RESEARCH_REPORT.md, historical baseline sensitivity table. Point estimates and 95% slope confidence intervals use the same common development cohort.",
     "round_pairs": 39904,
     "estimates": [
-      {"window": 25, "coefficient": 0.0526},
-      {"window": 50, "coefficient": 0.0358},
-      {"window": 100, "coefficient": 0.0279},
-      {"window": 150, "coefficient": 0.0258}
+      {"window": 25, "coefficient": 0.0526, "ci": [0.0424, 0.0628]},
+      {"window": 50, "coefficient": 0.0358, "ci": [0.0257, 0.0458]},
+      {"window": 100, "coefficient": 0.0279, "ci": [0.0177, 0.0382]},
+      {"window": 150, "coefficient": 0.0258, "ci": [0.0156, 0.0360]}
     ],
-    "interval_status": "Confidence intervals for the common-sample estimates were unavailable.",
-    "hypothetical_golfer": {
-      "true_ability": 0.25,
-      "estimated_average": 0.05,
-      "performances": [0.50, 0.40]
-    },
     "theory": "1 / (n + 1), under constant player ability and independent, identically distributed round errors. The curve illustrates a separate mathematical model."
   }
 }

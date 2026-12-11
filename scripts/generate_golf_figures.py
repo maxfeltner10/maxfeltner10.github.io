@@ -19,7 +19,6 @@ NAVY = "#183957"
 SLATE = "#526b7f"
 RULE = "#dce0e3"
 REFERENCE = "#67717a"
-HYPOTHETICAL = "#904824"
 
 mpl.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -155,66 +154,46 @@ def category_comparison(data, compact):
     return fig
 
 
-def hypothetical_panel(fig, data, compact):
-    fig.text(.05, .851, "A. One hypothetical golfer", fontsize=12.5, weight="bold")
-    true = data["true_ability"]
-    estimated = data["estimated_average"]
-    ax = axes(fig, [.08, .55, .83, .27])
-    ax.set(xlim=(0, .55), ylim=(.2, 4.2), yticks=[], xticks=[])
-    ax.spines["bottom"].set_visible(False)
-    ax.vlines([estimated, true], .4, 3.69, colors=[HYPOTHETICAL, SLATE], linestyles="dashed", lw=1)
-    estimate_label = ("Estimated\naverage " if compact else "Estimated average\n") + signed(estimated, 2)
-    ax.text(estimated, 3.76, estimate_label, ha="left",
-            va="bottom", color=HYPOTHETICAL, fontsize=10.5, weight="semibold")
-    ax.text(true, 3.76, f"True ability\n{signed(true, 2)}", ha="left",
-            va="bottom", color=SLATE, fontsize=10.5, weight="semibold")
-    label_background = {"facecolor": PAPER, "edgecolor": "none", "pad": 0.8}
-    for index, (performance, top) in enumerate(zip(data["performances"], [2.7, 1.19]), start=1):
-        ax.text(performance, top + .52, f"Round {index}  {signed(performance, 2)} strokes",
-                ha="right", va="bottom", fontsize=10, weight="semibold", bbox=label_background)
-        for reference, color, y in [(true, SLATE, top), (estimated, HYPOTHETICAL, top - .55)]:
-            ax.annotate("", xy=(performance, y), xytext=(reference, y),
-                        arrowprops={"arrowstyle": "-|>", "color": color, "lw": 1.4,
-                                    "shrinkA": 0, "shrinkB": 0, "mutation_scale": 10})
-            ax.text((performance + reference) / 2, y + .08, signed(performance - reference, 2),
-                    ha="center", va="bottom", color=color, fontsize=10.5, weight="semibold",
-                    bbox=label_background)
-
-    difference = true - estimated
-    fig.text(.05, .535, f"Both deviations increase by {difference:.2f} strokes.",
-             fontsize=10.5, color=HYPOTHETICAL, weight="semibold")
-
-
 def baseline_investigation(data, compact):
-    fig = chart(compact, 7.55 if compact else 7.25,
-                "The relationship weakened with\nlonger historical baselines")
-    hypothetical_panel(fig, data["hypothetical_golfer"], compact)
-    fig.text(.05, .475, "B. Longer averaging windows", fontsize=12.5, weight="bold")
-    fig.text(.05, .442, f"Same {data['round_pairs']:,} round pairs at every window.",
-             fontsize=10.5, color=MUTED)
-    windows = [row["window"] for row in data["estimates"]]
-    estimates = [row["coefficient"] for row in data["estimates"]]
+    sample = f"Same {data['round_pairs']:,} development round pairs"
+    fig = chart(compact, 4.15 if compact else 3.85,
+                "The relationship weakened with\nlonger historical baselines.", sample)
+    rows = data["estimates"]
+    windows = [row["window"] for row in rows]
+    estimates = [row["coefficient"] for row in rows]
+    lower = [row["coefficient"] - row["ci"][0] for row in rows]
+    upper = [row["ci"][1] - row["coefficient"] for row in rows]
 
-    ax = axes(fig, [.19 if compact else .14, .158, .73 if compact else .78, .245])
-    ax.set(xlim=(windows[0] - 12, windows[-1] + 14), ylim=(0, .063))
+    ax = axes(fig, [.18 if compact else .13, .31 if compact else .28,
+                    .75 if compact else .79, .43 if compact else .46])
+    ax.set(xlim=(windows[0] - 9, windows[-1] + 9), ylim=(0, .074))
     ax.set_xticks(windows)
     ax.set_yticks([0, .02, .04, .06], ["0", "0.02", "0.04", "0.06"])
     ax.set_xlabel("Historical rounds in the average", fontsize=10.5, labelpad=6)
     ax.set_ylabel("Regression coefficient", fontsize=10.5, labelpad=6)
     ax.grid(axis="y", color=RULE, linewidth=.75)
-    ax.plot(windows, estimates, color=NAVY, lw=2, marker="o", markersize=5, zorder=3)
-    for window, estimate in zip(windows, estimates):
-        label_on_right = window in windows[:2]
-        ax.annotate(signed(estimate), (window, estimate), xytext=(7, 5) if label_on_right else (0, 7),
-                    textcoords="offset points", ha="left" if label_on_right else "center", va="bottom",
-                    color=NAVY, fontsize=10.5, weight="semibold")
 
     theoretical_windows = range(windows[0], windows[-1] + 1)
-    ax.plot(theoretical_windows, [1 / (n + 1) for n in theoretical_windows],
-            color=REFERENCE, lw=1.35, linestyle="--")
-    fig.text(.05, .025, "Dashed curve shows β = 1 / (n + 1) under stable ability\n"
-             "and independent, identically distributed round errors.\n"
-             "The shared estimate alone can produce a positive slope.", fontsize=9.5, color=MUTED)
+    theory, = ax.plot(theoretical_windows, [1 / (n + 1) for n in theoretical_windows],
+                      color=REFERENCE, lw=1.35, linestyle="--", zorder=2)
+    observed = ax.errorbar(windows, estimates, yerr=[lower, upper], fmt="o-",
+                           color=NAVY, ecolor=SLATE, lw=2, markersize=5,
+                           elinewidth=1.35, capsize=3, zorder=3)
+    for window, estimate in zip(windows, estimates):
+        label_on_left = window == windows[-1]
+        label_below = compact and window == windows[-2]
+        ax.annotate(signed(estimate), (window, estimate),
+                    xytext=(-7 if label_on_left else 7, -8 if label_below else 5),
+                    textcoords="offset points", ha="right" if label_on_left else "left",
+                    va="top" if label_below else "bottom",
+                    color=NAVY, fontsize=10.5, weight="semibold")
+
+    fig.legend([observed, theory], ["Observed with 95% confidence intervals", "Theoretical estimation effect"],
+               loc="upper left", bbox_to_anchor=(.05, .21 if compact else .16),
+               ncols=1 if compact else 2, frameon=False, borderaxespad=0, fontsize=9.5,
+               handlelength=2.3, columnspacing=1.2)
+    fig.text(.05, .025, "β = 1 / (n + 1) assumes stable ability and independent,\n"
+             "identically distributed round errors.", va="bottom", fontsize=9.5, color=MUTED)
     return fig
 
 
@@ -224,7 +203,7 @@ def main():
         ("01-improvement-vs-overcorrection", "Most second rounds improved", improvement, "improvement"),
         ("02-hypothesis-test", "Development and holdout slopes were positive", hypothesis_test, "hypothesis_test"),
         ("03-category-comparison", "Putting showed a relatively weak association", category_comparison, "categories"),
-        ("04-historical-baseline-investigation", "The relationship weakened with longer historical baselines",
+        ("04-historical-baseline-investigation", "The relationship weakened with longer historical baselines.",
          baseline_investigation, "baseline"),
     ]
     OUTPUT.mkdir(parents=True, exist_ok=True)

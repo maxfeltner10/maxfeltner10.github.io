@@ -138,11 +138,11 @@
         <p>To investigate this, I ran simulations and repeated the analysis using different numbers of historical rounds.</p>
         <figure id="figure-baseline" class="golf-figure">
           <picture>
-            <source media="(max-width: 590px)" type="image/svg+xml" width="435" height="755" srcset="../assets/figures/regression-to-the-mean/04-historical-baseline-investigation-compact.svg">
+            <source media="(max-width: 590px)" type="image/svg+xml" width="435" height="415" srcset="../assets/figures/regression-to-the-mean/04-historical-baseline-investigation-compact.svg">
             <source type="image/svg+xml" srcset="../assets/figures/regression-to-the-mean/04-historical-baseline-investigation.svg">
-            <img src="../assets/figures/regression-to-the-mean/04-historical-baseline-investigation.png" width="1950" height="2175" loading="lazy" alt="In the hypothetical example, estimating the baseline 0.20 strokes too low raises both measured deviations by 0.20 strokes. On the same 39,904 development round pairs, the observed coefficient declines from +0.0526 at 25 historical rounds to +0.0258 at 150. A dashed theoretical curve illustrates shared baseline error under stable ability and independent round errors.">
+            <img src="../assets/figures/regression-to-the-mean/04-historical-baseline-investigation.png" width="1950" height="1155" loading="lazy" alt="On the same 39,904 development round pairs, the coefficient declines from +0.0526 at 25 historical rounds to +0.0258 at 150. Error bars show 95% confidence intervals. The dashed theoretical curve shows the estimation effect under stable ability and independent, identically distributed round errors.">
           </picture>
-          <figcaption><strong>Figure 4.</strong> An underestimated baseline raises both measured deviations. Using the same 39,904 round pairs, the observed relationship weakened as more historical rounds went into the average. <a href="../assets/figures/regression-to-the-mean/04-historical-baseline-investigation.pdf" aria-label="Figure 4 PDF, historical baseline investigation">PDF</a></figcaption>
+          <figcaption><strong>Figure 4.</strong> Using the same 39,904 round pairs, the observed relationship weakened as more historical rounds went into the average. <a href="../assets/figures/regression-to-the-mean/04-historical-baseline-investigation.pdf" aria-label="Figure 4 PDF, historical baseline investigation">PDF</a></figcaption>
         </figure>
         <p id="baseline-sample-note"><em>These estimates use the same 39,904 round pairs to ensure that differences in the coefficients are not simply caused by changes in which golfers or tournaments are included.</em></p>
         <p>I found that the positive relationship became weaker as I increased the number of rounds used to estimate each golfer’s ability.</p>
