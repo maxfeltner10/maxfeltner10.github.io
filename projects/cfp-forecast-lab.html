@@ -4,9 +4,86 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CFP Forecast Lab | Max Feltner</title>
-  <meta name="description" content="Explore the CFP Forecast Lab Neural Network Explorer, see how it scores college football résumés for committee rankings, and try playoff scenarios.">
+  <meta name="description" content="A 12-team College Football Playoff forecast that simulates the season, resolves conference tiebreakers, and shows how a single game can change the field.">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../assets/cfp-forecast-lab.css">
+  <style>
+    .cfp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .cfp-actions a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
+      border: 1px solid var(--accent); border-radius: 4px; font-size: 14px;
+      font-weight: 650; text-decoration: none;
+    }
+    .cfp-actions a:first-child { color: var(--paper); background: var(--accent); }
+    .cfp-actions a:hover { text-decoration: underline; }
+    .cfp-detail section + section { margin-top: 24px; border-top: 1px solid var(--rule); }
+    .cfp-frame { padding: clamp(14px, 3vw, 24px); border: 1px solid var(--rule); border-radius: 6px; }
+    .cfp-workflow .cfp-frame { padding: 0; }
+    .cfp-workflow ol {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0; padding: 0; list-style: none;
+    }
+    .cfp-workflow li { margin: 0; padding: 16px; font-size: 14px; line-height: 1.5; }
+    .cfp-workflow li + li { border-left: 1px solid var(--rule); }
+    .cfp-workflow strong { display: block; margin-bottom: 6px; color: var(--accent); }
+    .cfp-detail picture { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+    .cfp-detail picture img { width: 100%; }
+    .cfp-detail .cfp-grid { table-layout: fixed; margin: 0; }
+    .cfp-grid :is(th, td), .cfp-seeds :is(th, td) { line-height: 1.4; }
+    .cfp-grid :is(th, td):first-child { width: 30%; }
+    .cfp-grid .cfp-actual { background: #e8eff5; color: var(--accent); }
+    .cfp-grid .cfp-actual span { display: block; margin-top: 4px; font-size: 12px; }
+    .cfp-chart-title { margin: 0 0 14px; color: var(--ink); font-size: 1rem; letter-spacing: 0; }
+    .cfp-bars { display: grid; gap: 8px; margin: 0; }
+    .cfp-bar { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); gap: 10px; align-items: center; }
+    .cfp-bar dt, .cfp-bar dd, .cfp-axis { font-size: 13px; line-height: 1.45; }
+    .cfp-bar dt, .cfp-axis { color: var(--muted); }
+    .cfp-bar dd {
+      display: grid; grid-template-columns: minmax(0, 1fr) 3.6rem; align-items: center; gap: 10px;
+      margin: 0; text-align: right; font-variant-numeric: tabular-nums;
+    }
+    .cfp-track { position: relative; display: block; height: 9px; background: #edf0f2; }
+    .cfp-track::before { display: block; width: var(--width); height: 100%; background: var(--accent); content: ""; }
+    .cfp-baseline .cfp-track::before { background: #6e8aa3; }
+    .cfp-axis { display: flex; justify-content: space-between; margin: 0 4.2rem 9px 9rem; gap: 8px; }
+    .cfp-diverging .cfp-track {
+      background: linear-gradient(to right, #edf0f2 49.5%, #a1abb4 49.5% 50.5%, #edf0f2 50.5%);
+    }
+    .cfp-diverging .cfp-track::before { position: absolute; left: 50%; }
+    .cfp-diverging .cfp-negative .cfp-track::before { left: auto; right: 50%; background: #6e8aa3; }
+    .cfp-detail details { margin: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .cfp-detail summary { padding: 12px 0; cursor: pointer; color: var(--accent); font-weight: 650; }
+    .cfp-detail summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .cfp-detail details[open] summary { margin-bottom: 12px; }
+    .cfp-detail details ol { padding-left: 22px; }
+    .cfp-detail details li strong { color: var(--ink); }
+    .cfp-detail .cfp-seeds { margin: 0; }
+    .cfp-seeds :is(th, td):nth-child(1) { width: 28%; }
+    .cfp-seeds :is(th, td):nth-child(2), .cfp-seeds :is(th, td):nth-child(4) { text-align: center; width: 12%; }
+    .cfp-seed-track {
+      display: block; position: relative; height: 2px; margin-inline: 8px; background: var(--rule);
+    }
+    .cfp-seed-track i {
+      position: absolute; top: -1px; height: 4px; background: #8ea3b5;
+      left: min(var(--projected), var(--selected)); right: calc(100% - max(var(--projected), var(--selected)));
+    }
+    .cfp-seed-track::before, .cfp-seed-track::after {
+      position: absolute; top: 50%; transform: translate(-50%, -50%); content: "";
+    }
+    .cfp-seed-track::before { left: var(--projected); width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .cfp-seed-track::after { left: var(--selected); width: 10px; height: 10px; border: 2px solid #55738e; border-radius: 2px; }
+    .cfp-seeds .cfp-plot-key { text-align: center; font-weight: 400; }
+    @media (max-width: 600px) {
+      .cfp-workflow ol { grid-template-columns: 1fr; }
+      .cfp-workflow li + li { border-left: 0; border-top: 1px solid var(--rule); }
+      .cfp-detail section + section { margin-top: 16px; }
+      .cfp-bar { grid-template-columns: 6.1rem minmax(0, 1fr); gap: 7px; }
+      .cfp-bar dd { grid-template-columns: minmax(0, 1fr) 3rem; gap: 7px; }
+      .cfp-axis { margin-inline: 6.55rem 3.45rem; }
+      .cfp-grid :is(th, td), .cfp-seeds :is(th, td) { font-size: 13px; }
+      .cfp-seeds :is(th, td):nth-child(1) { width: 29%; }
+      .cfp-seeds :is(th, td):nth-child(2), .cfp-seeds :is(th, td):nth-child(4) { width: 15%; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,148 +97,213 @@
     </nav>
   </header>
   <main id="main" class="container" tabindex="-1">
-    <header class="detail-header cfp-header">
+    <header class="detail-header">
       <a class="back-link" href="../index.html#projects">All projects</a>
       <p class="eyebrow">Forecasting &amp; Scenario Analysis</p>
       <h1>CFP Forecast Lab</h1>
-      <p class="detail-summary">I built CFP Forecast Lab to show how college football results change the playoff field. Pick a team to see how my neural network turns its résumé into a committee ranking score, or change a game result to explore the conference races and playoff picture.</p>
+      <p class="detail-summary">I built CFP Forecast Lab to forecast the 12-team College Football Playoff and show how changing a game result can reshape the field. The app works through conference tiebreakers, simulates the rest of the season, and estimates how the selection committee would rank each team.</p>
       <div class="cfp-actions">
-        <a class="cfp-primary" href="https://cfpforecastlab.com/neural-network">Explore the Neural Network</a>
-        <a href="https://cfpforecastlab.com/">Open CFP Forecast Lab</a>
+        <a href="#forecast-workflow">See how the forecast works</a>
+        <a href="#neural-network-explorer">View the Neural Network Explorer</a>
       </div>
     </header>
+
     <div class="detail-layout cfp-detail">
-      <section class="detail-section" id="neural-network-explorer">
-        <h2>Inside the Neural Network Explorer</h2>
-        <figure>
-          <div class="cfp-explorer-capture">
-            <picture>
-              <source media="(max-width: 600px)" srcset="../assets/images/cfp-neural-network-explorer-mobile.png">
-              <img src="../assets/images/cfp-neural-network-explorer-desktop.png" alt="The Explorer with Georgia selected. Its base neural rank is 2 of 138 and its base score is 6.9658." width="1400" height="900" fetchpriority="high">
-            </picture>
+      <section class="detail-section" aria-labelledby="forecast-workflow">
+        <h2 id="forecast-workflow" tabindex="-1">From Saturday games to playoff odds</h2>
+        <figure class="cfp-workflow">
+          <div class="cfp-frame">
+            <ol role="list">
+              <li><strong>Estimate game probabilities</strong>Use the difference in SP+ team ratings and the home-field adjustment to estimate each team’s chance of winning.</li>
+              <li><strong>Simulate the season</strong>Sample the remaining results, update team résumés and standings, and resolve conference title races.</li>
+              <li><strong>Build the playoff field</strong>Rank the updated résumés with the committee model, then apply playoff qualification and seeding rules.</li>
+            </ol>
           </div>
-          <figcaption>Archived Explorer capture from November 14, 2026, with results through November 13. Georgia’s base score was 6.9658, good for second in the network ranking. The separate committee-history adjustment moved it to first in the full model.</figcaption>
+          <figcaption>A team’s playoff odds are the share of simulated seasons in which it makes the field.</figcaption>
         </figure>
-        <div class="cfp-guide">
-          <h3>Trace a team’s score</h3>
-          <ol>
-            <li>Pick a team, switch <strong>Connections show</strong> to <strong>This team’s signal</strong>, and choose <strong>Only the selected circle’s</strong> under <strong>Draw</strong>.</li>
-            <li>Pin a résumé input, such as wins. Follow its raw and standardized values, then select a connected hidden neuron to see its activation and contribution to the output.</li>
-            <li>Pin the output to see how the neuron contributions and output bias add up to the team’s ranking score.</li>
-          </ol>
-          <p>Use <strong>Compare with</strong> to put two résumés side by side, or try changing one input. That experiment measures model sensitivity for the selected snapshot and holds the other inputs and every other team’s score fixed. To change standings, résumés, and later matchups, use the <a href="#scenario-design">game simulator</a>.</p>
-        </div>
-        <p>I built the base network with 20 inputs, 16 tanh neurons, and one score. The Explorer shows raw and standardized inputs, signed connection weights, team-specific signals, hidden activations, and each neuron’s contribution to the score. I rank teams by sorting their scores.</p>
-        <p>I added a runtime check that required exact score and rank agreement between the Explorer trace and the production base scorer for all 138 teams. Where a snapshot uses a committee-history adjustment, I apply it separately to the base score.</p>
+        <p>My initial estimate of scoring-margin error was about 12.5 points. It used ratings that already reflected many of the games I was scoring. I checked 114 games across two weeks with the inputs fixed before kickoff and adopted a provisional 15-point spread. That wider spread moves game probabilities closer to even, giving underdogs more room for upsets. The same calibration applies to regular-season and conference title games.</p>
+        <p><a href="https://collegefootballplayoff.com/sports/2024/5/29/12-team-format">Official 12-team playoff format</a></p>
       </section>
 
-      <section class="detail-section">
-        <h2>From Saturday games to the playoff bracket</h2>
-        <p>I use SP+ ratings and home field to estimate game win probabilities. The simulator draws the remaining results and updates each team’s résumé. I train the neural network on historical committee rankings so it can score those résumés.</p>
-        <figure class="cfp-flow">
-          <div class="cfp-flow-step">SP+ ratings and venue</div>
-          <span class="cfp-flow-arrow" aria-hidden="true"></span>
-          <div class="cfp-flow-step">Game probabilities and simulated results</div>
-          <span class="cfp-flow-arrow cfp-flow-split" aria-hidden="true"><span></span><span></span></span>
-          <div class="cfp-flow-branches">
-            <div>
-              <div class="cfp-flow-step">Updated team résumés</div>
-              <span class="cfp-flow-arrow" aria-hidden="true"></span>
-              <div class="cfp-flow-step">Neural committee rankings</div>
-            </div>
-            <div class="cfp-flow-champions"><div class="cfp-flow-step">Conference champions</div></div>
-          </div>
-          <span class="cfp-flow-arrow cfp-flow-merge" aria-hidden="true"><span></span><span></span></span>
-          <div class="cfp-flow-step cfp-flow-result">12-team playoff field and seeds</div>
-          <figcaption>Simulated results feed both the team résumés I rank and the conference races I resolve. The rankings and champions feed playoff selection and seeding.</figcaption>
-        </figure>
-        <p>I apply conference and playoff rules to determine title-game berths, qualification, and seeds. Some conference tiebreakers also consult my projected committee rankings. Each published edition summarizes 1,000 simulations and can show one valid simulated bracket alongside the teams’ probability distributions.</p>
-      </section>
-
-      <section class="detail-section" id="big-ten-title-race">
-        <h2>How UCLA reached the Big Ten title game</h2>
-        <p>With nine games left, I enumerated all 512 result combinations. Conference Races showed eight possible title-game pairings and the tiebreakers that could determine the matchup.</p>
-        <p>UCLA lost to USC, Indiana beat Purdue, and Washington beat Oregon. Indiana took the first berth from the three-way tie with UCLA and Iowa on record against common opponents. UCLA took the second because it beat Minnesota, which finished ahead of Michigan, the common opponent Iowa beat.</p>
-        <table class="cfp-clinching-grid">
-          <caption>Big Ten clinching scenarios after the other rivalry-week results were final, November 29, 2026</caption>
-          <thead>
-            <tr><th scope="col">Purdue–Indiana winner</th><th scope="col">Oregon beats Washington</th><th scope="col">Washington beats Oregon</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Indiana</th><td>Oregon vs. Iowa</td><td class="cfp-actual"><strong>Indiana vs. UCLA</strong><span>Actual matchup</span></td></tr>
-            <tr><th scope="row">Purdue</th><td>UCLA vs. Iowa</td><td>UCLA vs. Iowa</td></tr>
-          </tbody>
-        </table>
+      <section class="detail-section" aria-labelledby="big-ten-title-race">
+        <h2 id="big-ten-title-race">How UCLA reached the Big Ten title game</h2>
+        <p>With nine Big Ten games remaining, the tool evaluated all <strong>512 winner combinations</strong> and found <strong>eight possible title-game matchups</strong>. Even after UCLA lost to USC, it still had a path through the tiebreakers. Indiana beat Purdue, Washington beat Oregon, and Indiana and UCLA advanced.</p>
         <figure>
-          <a href="../assets/images/cfp-big-ten-conference-race.png" aria-label="View the full Big Ten Conference Races screenshot"><img src="../assets/images/cfp-big-ten-conference-race.png" alt="The Big Ten title race with nine games remaining, eight possible matchups, and a list of possible tiebreakers." width="1272" height="840" loading="lazy"></a>
-          <figcaption>Conference Races capture from November 24, 2026, with results through November 22. It shows the earlier nine-game snapshot and the possible tiebreakers. Select the image for full size.</figcaption>
+          <picture>
+            <source media="(max-width: 600px)" srcset="../assets/images/cfp-forecast-lab/big-ten-nov-22-mobile.png" width="390" height="1117">
+            <img src="../assets/images/cfp-forecast-lab/big-ten-nov-22-desktop.png" width="1310" height="1535" loading="lazy" alt="The earlier Big Ten race view shows UCLA’s path, the games affecting its berth, and the check across 512 outcomes.">
+          </picture>
+          <figcaption>November 22, 2026. UCLA could clinch by beating USC, and the tool showed which other results could still send UCLA through after a loss.</figcaption>
         </figure>
-        <p>Once the regular-season results were known, my rules engine reproduced all ten announced conference championship matchups.</p>
-        <a class="text-link" href="https://cfpforecastlab.com/conferences">Open Conference Races &rarr;</a>
+        <figure>
+          <table class="cfp-grid">
+            <caption>November 27 clinching grid after USC beat UCLA</caption>
+            <thead>
+              <tr><th scope="col">Indiana–Purdue winner</th><th scope="col">Oregon wins</th><th scope="col">Washington wins</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Indiana</th><td>Oregon vs. Iowa</td>
+                <td class="cfp-actual"><strong>Indiana vs. UCLA</strong><span>Actual matchup</span></td>
+              </tr>
+              <tr><th scope="row">Purdue</th><td>UCLA vs. Iowa</td><td>UCLA vs. Iowa</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Each cell gives the title-game matchup for the two remaining results. <a href="https://bigten.org/news/2026/11/27/2026-discover-big-ten-football-championship-game-clinch-update.aspx">Big Ten clinching scenarios</a> · <a href="https://bigten.org/news/2026/11/29/indiana-and-ucla-to-meet-in-16th-and-final-discover-big-ten-football-championship-game.aspx">Big Ten matchup announcement</a></figcaption>
+        </figure>
+        <p>When the outcome space is manageable, exhaustive enumeration identifies every possible path under the modeled rules. The national forecast samples the remaining schedule to estimate playoff odds. Once the regular season was complete, the rules engine used the known results to reproduce all ten announced conference title-game matchups.</p>
       </section>
 
-      <section class="detail-section">
-        <h2>How I trained and selected the model</h2>
-        <p>I compared networks with one, two, and three hidden layers using the same 20 inputs and 200 training updates per fit. Each chronological fold trained on earlier seasons and evaluated the next held-out season. Pairwise loss measures how closely the network orders pairs of teams the way the committee did.</p>
-        <figure class="cfp-chart">
-          <a href="../assets/images/cfp-neural-network-training-and-validation.png"><img src="../assets/images/cfp-neural-network-training-and-validation.png" alt="Mean held-out pairwise loss was 0.138, 0.157, and 0.172 for one, two, and three hidden layers. The two-layer model had the lowest mean training loss." width="1320" height="570" loading="lazy"></a>
-          <figcaption>Mean pairwise loss across two seeds and four chronological evaluation seasons, 2019 and 2021–2023. I kept the one-layer model because it had the lowest held-out loss. The two-layer model fit the training data most closely.</figcaption>
+      <section class="detail-section" aria-labelledby="scenario-design">
+        <h2 id="scenario-design" tabindex="-1">How I isolate the effect of one game</h2>
+        <p>I paired each baseline season with a season where Missouri was forced to beat Georgia, reusing the random draws for every other game. Across 1,000 pairs, Missouri’s playoff share went from <strong>0.7% to 16.9%</strong> and Georgia’s went from <strong>96.5% to 78.6%</strong>.</p>
+        <figure>
+          <div class="cfp-frame">
+            <h3 class="cfp-chart-title">Share of simulated seasons in the playoff</h3>
+            <div class="cfp-axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+            <dl class="cfp-bars">
+              <div class="cfp-bar cfp-baseline">
+                <dt>Missouri baseline</dt><dd><span class="cfp-track" style="--width:0.7%" aria-hidden="true"></span><span>0.7%</span></dd>
+              </div>
+              <div class="cfp-bar">
+                <dt>Missouri if it wins</dt><dd><span class="cfp-track" style="--width:16.9%" aria-hidden="true"></span><span>16.9%</span></dd>
+              </div>
+              <div class="cfp-bar cfp-baseline">
+                <dt>Georgia baseline</dt><dd><span class="cfp-track" style="--width:96.5%" aria-hidden="true"></span><span>96.5%</span></dd>
+              </div>
+              <div class="cfp-bar">
+                <dt>Georgia if Missouri wins</dt><dd><span class="cfp-track" style="--width:78.6%" aria-hidden="true"></span><span>78.6%</span></dd>
+              </div>
+            </dl>
+          </div>
+          <figcaption>Missouri–Georgia scenario using 1,000 paired simulations from the November 13, 2026 snapshot.</figcaption>
         </figure>
-        <p>Across 24 releases, the one-layer model averaged <strong>2.70 positions of absolute error</strong> among teams in the official Top 25.</p>
-        <h3>What improved the rankings?</h3>
-        <p>In a separate development backtest, I recovered 238 of 288 official Top 12 places with the original neural model, 241 with schedule strength, and 260 with schedule strength plus conference features. Correct ordering of pairs near ranks 8–16 rose from 615 to 682 of 864. All three versions captured 13 of 16 four-team playoff spots.</p>
-        <figure class="cfp-chart">
-          <a href="../assets/images/cfp-neural-network-feature-backtest.png"><img src="../assets/images/cfp-neural-network-feature-backtest.png" alt="Top 12 recall was 238, 241, and 260 of 288. Correctly ordered pairs near the cutoff were 615, 634, and 682 of 864 for the original, schedule strength, and schedule plus conference models." width="1320" height="600" loading="lazy"></a>
-          <figcaption>Feature development backtest. The evaluation seasons informed which features I kept.</figcaption>
-        </figure>
+        <p>The interactive tool uses 128 seasons per branch. That reduced the uncached local benchmark from 63.8 to 29.6 seconds. Near a 50% probability, the approximate 95% Monte Carlo margin for an individual estimate is ±9 percentage points at 128 runs and ±3 at 1,000. The paired difference has its own uncertainty, which depends on how often the branches disagree. Real-world forecast accuracy depends on the model and its inputs.</p>
       </section>
 
-      <section class="detail-section">
-        <h2>Why the model disagreed with the committee</h2>
-        <p>On November 10, the base network ranked UCLA first and Alabama sixth. The committee ranked Alabama third and UCLA fourth. I used integrated gradients to trace the score difference between the two résumés back to groups of inputs.</p>
-        <figure class="cfp-chart">
-          <a href="../assets/images/cfp-ucla-alabama-feature-attribution.png"><img src="../assets/images/cfp-ucla-alabama-feature-attribution.png" alt="UCLA gained 3.40 score points from record and 1.42 from venue. Schedule and conference inputs favored Alabama by 1.87 and 0.37. Remaining contributions and rounding account for about negative 0.25, leaving UCLA ahead by 2.33." width="1320" height="645" loading="lazy"></a>
-          <figcaption>November 10, 2026 archive. Positive contributions favor UCLA and negative contributions favor Alabama. The signed groups reconcile to UCLA’s +2.33 base-score advantage.</figcaption>
+      <section class="detail-section" aria-labelledby="committee-ranker">
+        <h2 id="committee-ranker">How I trained the committee ranker</h2>
+        <p>The network learns to order pairs of teams as the committee did. For each evaluation season, I fitted the model and computed the input standardization from earlier seasons. I compared one, two, and three hidden layers across four evaluation seasons and two random seeds. I chose the one-layer network because it had the lowest mean held-out loss.</p>
+        <figure>
+          <div class="cfp-frame">
+            <h3 class="cfp-chart-title">Mean held-out ranking loss</h3>
+            <div class="cfp-axis" aria-hidden="true"><span>0</span><span>0.10</span><span>0.20</span></div>
+            <dl class="cfp-bars">
+              <div class="cfp-bar">
+                <dt>One hidden layer</dt><dd><span class="cfp-track" style="--width:69%" aria-hidden="true"></span><span><strong>0.138</strong></span></dd>
+              </div>
+              <div class="cfp-bar cfp-baseline">
+                <dt>Two hidden layers</dt><dd><span class="cfp-track" style="--width:78.5%" aria-hidden="true"></span><span>0.157</span></dd>
+              </div>
+              <div class="cfp-bar cfp-baseline">
+                <dt>Three hidden layers</dt><dd><span class="cfp-track" style="--width:86%" aria-hidden="true"></span><span>0.172</span></dd>
+              </div>
+            </dl>
+          </div>
+          <figcaption>Lower loss means the pairwise predictions agreed more closely with the held-out committee rankings.</figcaption>
         </figure>
-        <p>In this comparison, the network gave UCLA more credit for its record and where it won than it gave Alabama for its tougher schedule and conference. That weighting put the two teams in the opposite order from the committee.</p>
         <details>
-          <summary>Proposed SHAP follow-up</summary>
-          <p>For a SHAP waterfall, I would use one frozen model version and cutoff, one team, and a documented reference cohort. I would plot the reference score, signed feature-group contributions, and final neural score, document how I handle correlated résumé inputs, and check that the contributions sum to the score difference within the explainer’s stated tolerance.</p>
+          <summary>What changed when I added schedule and conference features</summary>
+          <p>This was a development backtest. The same evaluation seasons informed my feature choices.</p>
+          <figure>
+            <div class="cfp-frame">
+              <h3 class="cfp-chart-title">Committee top-12 teams recovered</h3>
+              <div class="cfp-axis" aria-hidden="true"><span>0</span><span>144</span><span>288</span></div>
+              <dl class="cfp-bars">
+                <div class="cfp-bar cfp-baseline">
+                  <dt>Original inputs</dt><dd><span class="cfp-track" style="--width:82.64%" aria-hidden="true"></span><span>238/288</span></dd>
+                </div>
+                <div class="cfp-bar cfp-baseline">
+                  <dt>Schedule strength added</dt><dd><span class="cfp-track" style="--width:83.68%" aria-hidden="true"></span><span>241/288</span></dd>
+                </div>
+                <div class="cfp-bar">
+                  <dt>Schedule strength and conference features</dt><dd><span class="cfp-track" style="--width:90.28%" aria-hidden="true"></span><span><strong>260/288</strong></span></dd>
+                </div>
+              </dl>
+            </div>
+            <figcaption>Near-cutoff pair ordering rose from 615/864 with the original inputs to 682/864 with both feature sets. All three recovered 13/16 historical four-team playoff spots.</figcaption>
+          </figure>
         </details>
       </section>
 
-      <section class="detail-section" id="scenario-design">
-        <h2>What changes when you pick a winner</h2>
-        <p>In a hypothetical November benchmark, I compared the baseline with a forced Missouri win over Georgia. Under the history-adjusted model, Missouri’s playoff share rose from 0.7% to 16.9%. Georgia’s fell from 96.5% to 78.6%.</p>
-        <figure class="cfp-chart">
-          <a href="../assets/images/cfp-missouri-georgia-scenario.png"><img src="../assets/images/cfp-missouri-georgia-scenario.png" alt="With a forced Missouri win, Missouri rises from 0.7% to 16.9% playoff share and Georgia falls from 96.5% to 78.6%." width="1320" height="530" loading="lazy"></a>
-          <figcaption>November 13, 2026 benchmark. I paired 1,000 baseline simulations with 1,000 simulations where Missouri beat Georgia.</figcaption>
+      <section class="detail-section" aria-labelledby="neural-network-explorer">
+        <h2 id="neural-network-explorer" tabindex="-1">Inside the Neural Network Explorer</h2>
+        <figure>
+          <picture>
+            <source media="(max-width: 600px)" srcset="../assets/images/cfp-neural-network-explorer-mobile.png" width="390" height="844">
+            <img src="../assets/images/cfp-neural-network-explorer-desktop.png" width="1400" height="900" loading="lazy" alt="Georgia selected in the Neural Network Explorer, which reports its base rank and confirms that the scores match the production network for all 138 teams.">
+          </picture>
+          <figcaption>Georgia in the archived Explorer, using results through November 13, 2026.</figcaption>
         </figure>
-        <p>I reused the random draws for other games across both branches. Paired draws reduce simulation noise while letting the changed result affect standings, résumés, and later matchups. The <a href="#engineering">versioned inputs</a> let me replay saved scenarios.</p>
-        <a class="text-link" href="https://cfpforecastlab.com/simulator">Open the Schedule Simulator &rarr;</a>
+        <p>Follow one of Georgia’s résumé features through standardization, into a hidden neuron, and on to that neuron’s contribution to the ranking score. The network takes 20 résumé inputs, passes them through 16 hidden neurons, and returns one score for sorting teams.</p>
+        <p>The Explorer required exact agreement with the production base scorer on both score and rank for all 138 teams.</p>
+        <details>
+          <summary>Walk through Georgia’s score, compare teams, or change one input</summary>
+          <ol>
+            <li><strong>Follow a signal.</strong> Select Georgia and pick an input in the graph. The input panel shows the raw value, its training mean and standard deviation, and the resulting standardized value. Set “Connections show” to “This team’s signal” to see the weighted values for Georgia.</li>
+            <li><strong>Read a neuron and the output.</strong> Select a hidden neuron to see its weighted sum, bias, activation, and contribution to the score. Select the output to see how the 16 contributions and output bias add up.</li>
+            <li><strong>Compare two résumés.</strong> Pick another team under “Compare with.” Check the score gap and the differences in standardized inputs and activations. Several features can move together in the comparison.</li>
+            <li><strong>Change one input.</strong> In the hypothetical input experiment, select a feature and enter a value in the displayed range. Run it to see the score change and the rank the revised score would take with all other teams’ scores held fixed. This measures the scorer’s sensitivity with the rest of the résumé fixed.</li>
+          </ol>
+        </details>
+        <figure>
+          <div class="cfp-frame cfp-diverging">
+            <h3 class="cfp-chart-title">Alabama–UCLA base-score attribution</h3>
+            <div class="cfp-axis" aria-hidden="true"><span>Alabama</span><span>UCLA</span></div>
+            <dl class="cfp-bars">
+              <div class="cfp-bar">
+                <dt>Record</dt><dd><span class="cfp-track" style="--width:48.57%" aria-hidden="true"></span><span>+3.40</span></dd>
+              </div>
+              <div class="cfp-bar">
+                <dt>Venue counts</dt><dd><span class="cfp-track" style="--width:20.29%" aria-hidden="true"></span><span>+1.42</span></dd>
+              </div>
+              <div class="cfp-bar cfp-negative">
+                <dt>Schedule</dt><dd><span class="cfp-track" style="--width:26.71%" aria-hidden="true"></span><span>−1.87</span></dd>
+              </div>
+              <div class="cfp-bar cfp-negative">
+                <dt>Conference</dt><dd><span class="cfp-track" style="--width:5.29%" aria-hidden="true"></span><span>−0.37</span></dd>
+              </div>
+              <div class="cfp-bar cfp-negative">
+                <dt>Quality wins and bad losses</dt><dd><span class="cfp-track" style="--width:3.57%" aria-hidden="true"></span><span>−0.25</span></dd>
+              </div>
+            </dl>
+          </div>
+          <figcaption>November 10, 2026. Integrated gradients attribute the model’s <strong>+2.33</strong> base-score advantage for UCLA to groups of résumé inputs. Schedule and conference favored Alabama, but UCLA’s record and venue counts carried more weight. The committee placed Alabama third and UCLA fourth. <a href="https://collegefootballplayoff.com/sports/2026/8/9/wk-x-wk-rankings">Official weekly CFP rankings</a></figcaption>
+        </figure>
       </section>
 
-      <section class="detail-section">
-        <h2>Selection Day scorecard</h2>
-        <p>I generated the December 6 projection after the title games were complete and before the committee announced the bracket. All 1,000 runs produced the same field. This comparison covers one season.</p>
-        <div class="metrics cfp-scorecard">
-          <div class="metric"><strong>11 of 12</strong><span>Teams matched</span></div>
-          <div class="metric"><strong>2.0 seeds</strong><span>Mean absolute error among matches</span></div>
-          <div class="metric"><strong>Boise State</strong><span>Official selection in place of UTSA</span></div>
+      <section class="detail-section" aria-labelledby="selection-day">
+        <h2 id="selection-day">Selection Day scorecard and engineering</h2>
+        <p>On December 6, I made one projection before the Selection Day announcement using the completed conference title-game results.</p>
+        <div class="metrics">
+          <div class="metric"><strong>11 of 12</strong><span>playoff teams matched</span></div>
+          <div class="metric"><strong>2.0 seeds</strong><span>mean absolute error among matches</span></div>
+          <div class="metric"><strong>Boise State</strong><span>selected by the committee in place of UTSA</span></div>
         </div>
-        <figure class="cfp-chart">
-          <a href="../assets/images/cfp-selection-day-seeds.png"><img src="../assets/images/cfp-selection-day-seeds.png" alt="Projected seeds in order: Utah, Georgia, Wake Forest, Miami, Notre Dame, Texas Tech, Indiana, Tennessee, Texas, BYU, Iowa, and UTSA. The first 11 teams made the official field, and the committee chose Boise State over UTSA." width="1320" height="590" loading="lazy"></a>
-          <figcaption>December 6, 2026 projected seeds and official field membership. <a href="https://collegefootballplayoff.com/sports/2026/8/9/bracket-place-holder?v=1">View the official Selection Day bracket</a>.</figcaption>
+        <figure>
+          <table class="cfp-seeds">
+            <caption>Projected and official seeds for the 11 teams in both fields</caption>
+            <thead>
+              <tr><th scope="col">Team</th><th scope="col">Model</th><th class="cfp-plot-key" scope="col">Seeds 1–12</th><th scope="col">CFP</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Georgia</th><td>2</td><td><span class="cfp-seed-track" style="--projected:9.09%; --selected:0%" aria-hidden="true"><i></i></span></td><td>1</td></tr>
+              <tr><th scope="row">Utah</th><td>1</td><td><span class="cfp-seed-track" style="--projected:0%; --selected:9.09%" aria-hidden="true"><i></i></span></td><td>2</td></tr>
+              <tr><th scope="row">Notre Dame</th><td>5</td><td><span class="cfp-seed-track" style="--projected:36.36%; --selected:18.18%" aria-hidden="true"><i></i></span></td><td>3</td></tr>
+              <tr><th scope="row">Wake Forest</th><td>3</td><td><span class="cfp-seed-track" style="--projected:18.18%; --selected:27.27%" aria-hidden="true"><i></i></span></td><td>4</td></tr>
+              <tr><th scope="row">Texas</th><td>9</td><td><span class="cfp-seed-track" style="--projected:72.73%; --selected:36.36%" aria-hidden="true"><i></i></span></td><td>5</td></tr>
+              <tr><th scope="row">Tennessee</th><td>8</td><td><span class="cfp-seed-track" style="--projected:63.64%; --selected:45.45%" aria-hidden="true"><i></i></span></td><td>6</td></tr>
+              <tr><th scope="row">Miami</th><td>4</td><td><span class="cfp-seed-track" style="--projected:27.27%; --selected:54.55%" aria-hidden="true"><i></i></span></td><td>7</td></tr>
+              <tr><th scope="row">BYU</th><td>10</td><td><span class="cfp-seed-track" style="--projected:81.82%; --selected:63.64%" aria-hidden="true"><i></i></span></td><td>8</td></tr>
+              <tr><th scope="row">Indiana</th><td>7</td><td><span class="cfp-seed-track" style="--projected:54.55%; --selected:72.73%" aria-hidden="true"><i></i></span></td><td>9</td></tr>
+              <tr><th scope="row">Texas Tech</th><td>6</td><td><span class="cfp-seed-track" style="--projected:45.45%; --selected:81.82%" aria-hidden="true"><i></i></span></td><td>10</td></tr>
+              <tr><th scope="row">Iowa</th><td>11</td><td><span class="cfp-seed-track" style="--projected:90.91%; --selected:90.91%" aria-hidden="true"><i></i></span></td><td>11</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Circles mark the model’s seeds and squares mark the committee’s seeds. The projection seeded UTSA 12th. The committee gave that spot to Boise State. <a href="https://collegefootballplayoff.com/sports/2026/8/9/bracket-place-holder?v=1">Official Selection Day bracket</a></figcaption>
         </figure>
-      </section>
-
-      <section class="detail-section" id="engineering">
-        <h2>Engineering and data integrity</h2>
-        <ul>
-          <li>I pin the data snapshot, game-model calibration, and committee model version for each saved scenario. A database constraint requires the calibration to belong to the same snapshot. Archived editions preserve the inputs and rules needed to replay and check their outputs.</li>
-          <li>Before publication, I independently rebuild the simulated fields from rankings and champions. The December 3 edition passed with 1,000 of 1,000 complete fields.</li>
-          <li>I reduced interactive comparisons to 128 seasons per branch. The uncached local browser benchmark fell from 63.8 to 29.6 seconds. The interface disclosed how many seasons it used, and published forecasts still used 1,000 runs.</li>
-        </ul>
+        <h3 id="engineering" tabindex="-1">Reproducing the forecast</h3>
+        <p>Saved scenarios pin their data snapshot, game calibration, and model version. A composite foreign key ties the calibration to its snapshot. Independent validation rebuilt each playoff field from the rankings and conference champions. The December 3 edition passed with all 1,000 fields complete.</p>
       </section>
     </div>
   </main>
